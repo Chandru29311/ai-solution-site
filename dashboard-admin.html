@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control | AI Solution</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body { background-color: var(--dashboard-bg); display: flex; min-height: 100vh; font-family: 'Inter', sans-serif; margin: 0; color: var(--text-main); }
+        
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: #09090b; 
+            padding: 2.5rem 2rem; 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1100;
+            transition: var(--transition);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            margin-bottom: 3rem;
+            display: block;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .sidebar-menu a, .logout-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #71717a;
+            font-weight: 500;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .sidebar-menu a.active {
+            color: var(--white);
+            background: rgba(255, 107, 0, 0.1);
+            position: relative;
+            box-shadow: none;
+        }
+
+        .sidebar-menu a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            height: 60%;
+            width: 3px;
+            background: var(--primary-gradient);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .sidebar-menu i, .sidebar-menu svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .main-content { 
+            flex: 1; 
+            min-height: 100vh;
+            background: var(--dashboard-bg);
+            transition: var(--transition);
+            width: 100%;
+        }
+        
+        @media (max-width: 991px) {
+            .sidebar { position: fixed; left: -280px; }
+            .sidebar.active { left: 0; }
+            .main-content { margin-left: 0 !important; padding: 1.5rem 0; }
+        }
+
+        .menu-toggle { display: none; position: fixed; top: 20px; right: 20px; z-index: 1200; background: var(--primary-gradient); color: #fff; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
+        @media (max-width: 991px) { .menu-toggle { display: block; } }
+    </style>
+</head>
+<body style="background: var(--dashboard-bg);">
+    <!-- Preloader -->
+    <!-- <div class="stackly-loader"><div class="stackly-network"><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div></div><div class="stackly-text">STACKLY</div></div> -->
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-logo">
+            <img src="assets/logo.webp" style="height: 32px; filter: brightness(0) invert(1);">
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="404.html" class="active" data-section="dashboard"><i data-lucide="layout-dashboard"></i> <span>System Overview</span></a></li>
+            <li><a href="404.html" data-section="users"><i data-lucide="users"></i> <span>User Management</span></a></li>
+            <li><a href="404.html" data-section="processes"><i data-lucide="credit-card"></i> <span>processes</span></a></li>
+            <li><a href="404.html" data-section="security"><i data-lucide="shield"></i> <span>Security Vault</span></a></li>
+            <li><a href="404.html" data-section="health"><i data-lucide="activity"></i> <span>Server Health</span></a></li>
+            <li><a href="404.html" data-section="infrastructure"><i data-lucide="settings"></i> <span>Infrastructure</span></a></li>
+        </ul>
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <a href="login.html" class="logout-link" style="color: #ef4444;">
+                <i data-lucide="log-out"></i> <span>Terminate Session</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header-sticky">
+            <div class="dashboard-header-content">
+                <div class="console-title">Admin's Console</div>
+                <div class="user-block">
+                    <div class="user-info hide-mobile">
+                        <div class="user-name">Admin G-mail</div>
+                        <div class="user-role" id="userEmailDisplay">admin@techsolve.elite</div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content-wrapper content-section active" id="dashboard-section">
+            <section class="dashboard-section-header reveal active">
+                <div>
+                    <h1 style="letter-spacing: -0.5px; font-weight: 800; margin-bottom: 5px;">System Overview</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Real-time infrastructure performance analytics.</p>
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <input type="date" value="2026-03-30" style="padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.85rem; outline: none; background: #fff;">
+                    <a href="404.html"><button class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem; border-radius: 10px;">Download Data</button></a>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+            <div class="card-premium">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Total Liquidity</p>
+                    <div style="padding: 8px; background: rgba(255, 107, 0, 0.1); color: var(--primary); border-radius: 8px;"><i data-lucide="trending-up" style="width: 16px; height: 16px;"></i></div>
+                </div>
+                <h2 style="margin: 0; color: var(--dark);">$142.5M</h2>
+                <div style="margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px;">
+                        <span>Target: $150M</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
+                </div>
+            </div>
+            <div class="card-premium">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Active Accounts</p>
+                    <div style="padding: 8px; background: rgba(255, 140, 0, 0.1); color: var(--secondary); border-radius: 8px;"><i data-lucide="users" style="width: 16px; height: 16px;"></i></div>
+                </div>
+                <h2 style="margin: 0; color: var(--dark);">1.24M</h2>
+                <div style="margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px;">
+                        <span>Node Distribution</span>
+                        <span>82% Healthy</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 82%; background: #10B981;"></div></div>
+                </div>
+            </div>
+            <div class="card-premium">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">Compute Node</p>
+                    <div style="padding: 8px; background: rgba(245, 158, 11, 0.1); color: var(--accent); border-radius: 8px;"><i data-lucide="cpu" style="width: 16px; height: 16px;"></i></div>
+                </div>
+                <h2 style="margin: 0; color: var(--dark);">88.4%</h2>
+                <div style="margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px;">
+                        <span>CPU Saturation</span>
+                        <span style="color: var(--accent);">HIGH</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 88.4%; background: var(--accent);"></div></div>
+                </div>
+            </div>
+            <div class="card-premium">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                    <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">System Uptime</p>
+                    <div style="padding: 8px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 8px;"><i data-lucide="activity" style="width: 16px; height: 16px;"></i></div>
+                </div>
+                <h2 style="margin: 0; color: var(--dark);">99.98%</h2>
+                <div style="margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px;">
+                        <span>Stability Node</span>
+                        <span>OPTIONAL</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 99.98%; background: #10B981;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- System Health & Security Alerts -->
+        <section class="dashboard-grid" style="grid-template-columns: 2fr 1fr;">
+            <div class="card-premium">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h3 style="font-size: 1.1rem; margin: 0;">Global Network Latency</h3>
+                    <select style="padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.8rem; background: #fff; outline: none;">
+                        <option>Real-time</option>
+                        <option>Last 24h</option>
+                    </select>
+                </div>
+                <div style="height: 220px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); border: 2px dashed #e4e4e7; font-size: 0.9rem;">
+                    <div style="text-align: center;">
+                        <i data-lucide="bar-chart-3" style="width: 32px; height: 32px; margin-bottom: 10px; opacity: 0.5;"></i>
+                        <div>Latency Visualization Active</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-premium" style="border-top: 4px solid #ef4444;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                    <i data-lucide="shield-alert" style="color: #ef4444; width: 20px; height: 20px;"></i>
+                    <h3 style="font-size: 1.1rem; margin: 0;">Security Node</h3>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="padding: 12px; background: #fef2f2; border-radius: 12px; border: 1px solid #fee2e2;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                            <span style="font-size: 0.7rem; font-weight: 800; color: #ef4444;">CRITICAL</span>
+                            <span style="font-size: 0.7rem; color: #71717a;">2m ago</span>
+                        </div>
+                        <div style="font-size: 0.85rem; color: #991b1b; font-weight: 600;">Brute force attempt blocked</div>
+                        <div style="font-size: 0.75rem; color: #ef4444;">IP: 192.168.1.1</div>
+                    </div>
+                    <div style="padding: 12px; background: #fff9eb; border-radius: 12px; border: 1px solid #fef3c7;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                            <span style="font-size: 0.7rem; font-weight: 800; color: #d97706;">WARNING</span>
+                            <span style="font-size: 0.7rem; color: #71717a;">15m ago</span>
+                        </div>
+                        <div style="font-size: 0.85rem; color: #92400e; font-weight: 600;">Unusual transfer pattern</div>
+                        <div style="font-size: 0.75rem; color: #d97706;">User: #8842</div>
+                    </div>
+                </div>
+                <a href="404.html" style="display: block; text-align: center; margin-top: 20px; font-size: 0.85rem; font-weight: 700; color: var(--primary); text-decoration: none;">View Detailed Logs</a>
+            </div>
+        </section>
+
+        <section class="card-premium">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h3 style="font-size: 1.1rem; margin: 0;">Recent User Registrations</h3>
+                <a href="404.html" style="color: var(--primary); font-size: 0.85rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 5px;">
+                    View Detailed Directory <i data-lucide="chevron-right" style="width: 14px; height: 14px;"></i>
+                </a>
+            </div>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid var(--border);">
+                            <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Node User</th>
+                            <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Infrastructure Email</th>
+                            <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Vault Tier</th>
+                            <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Status</th>
+                            <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
+                            <td style="padding: 16px; font-size: 0.9rem; font-weight: 600; color: var(--dark);">Alice Smith</td>
+                            <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">alice@techsolve.elite</td>
+                            <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Elite Savings</td>
+                            <td style="padding: 16px;">
+                                <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #10B981;">VERIFIED</span>
+                            </td>
+                            <td style="padding: 16px;">
+                                <a href="404.html" style="color: var(--primary); text-decoration: none; font-size: 0.85rem;"><i data-lucide="edit-3" style="width: 16px; height: 16px;"></i></a>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
+                            <td style="padding: 16px; font-size: 0.9rem; font-weight: 600; color: var(--dark);">Bob Johnson</td>
+                            <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">bob@techsolve.enterprise</td>
+                            <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Institutional</td>
+                            <td style="padding: 16px;">
+                                <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #10B981;">VERIFIED</span>
+                            </td>
+                            <td style="padding: 16px;">
+                                <a href="404.html" style="color: var(--primary); text-decoration: none; font-size: 0.85rem;"><i data-lucide="edit-3" style="width: 16px; height: 16px;"></i></a>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 2px solid var(--border); transition: var(--transition);">
+                            <td style="padding: 16px; font-size: 0.9rem; font-weight: 600; color: var(--dark);">Charlie Brown</td>
+                            <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">charlie@techsolve.personal</td>
+                            <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Standard</td>
+                            <td style="padding: 16px;">
+                                <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(239, 68, 68, 0.1); color: #ef4444;">SUSPENDED</span>
+                            </td>
+                            <td style="padding: 16px;">
+                                <a href="404.html" style="color: var(--primary); text-decoration: none; font-size: 0.85rem;"><i data-lucide="edit-3" style="width: 16px; height: 16px;"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        </div>
+
+        <!-- User Management Section -->
+        <div class="dashboard-content-wrapper content-section" id="users-section" style="display: none;">
+            <section class="dashboard-section-header">
+                <div>
+                    <h1 style="letter-spacing: -0.5px; font-weight: 800; margin-bottom: 5px;">User Directory</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Identity and infrastructure access management.</p>
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+                    <input type="text" placeholder="Search Node ID..." style="padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.85rem; outline: none; flex: 1; min-width: 200px;">
+                    <select style="padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit; font-size: 0.85rem; outline: none; background: #fff;">
+                        <option>All Permissions</option>
+                        <option>Root Access</option>
+                        <option>Support Access</option>
+                        <option>Node User</option>
+                    </select>
+                    <a href="404.html"><button class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem; border-radius: 10px;"><i data-lucide="plus"></i> Invite User</button></a>
+                </div>
+            </section>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div class="card-premium" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i data-lucide="user-check"></i></div>
+                    <div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">VERIFIED TODAY</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: var(--dark);">+142</div>
+                    </div>
+                </div>
+                <div class="card-premium" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; background: rgba(245, 158, 11, 0.1); color: #f59e0b; border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i data-lucide="clock"></i></div>
+                    <div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">PENDING VETTING</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: var(--dark);">85</div>
+                    </div>
+                </div>
+                <div class="card-premium" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; background: rgba(239, 68, 68, 0.1); color: #ef4444; border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i data-lucide="alert-triangle"></i></div>
+                    <div>
+                        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">FLAGGED NODES</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: var(--dark);">12</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-premium">
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                        <thead>
+                            <tr style="text-align: left; border-bottom: 1px solid var(--border);">
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Identifier</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Permissions</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Last Active</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Infrastructure Status</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
+                                <td style="padding: 16px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 32px; height: 32px; background: rgba(255, 107, 0, 0.1); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800;">JD</div>
+                                        <div>
+                                            <div style="font-size: 0.9rem; font-weight: 600; color: var(--dark);">John Doe</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-muted);">john.doe@techsolve.elite</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);"><span style="color: var(--primary); font-weight: 700;">Full Support</span></td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">2m ago</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #10B981;">VERIFIED</span>
+                                </td>
+                                <td style="padding: 16px; display: flex; gap: 10px;">
+                                    <a href="404.html"><button style="border: none; background: none; color: var(--primary); cursor: pointer;"><i data-lucide="edit-2" style="width: 16px; height: 16px;"></i></button></a>
+                                    <a href="404.html"><button style="border: none; background: none; color: #ef4444; cursor: pointer;"><i data-lucide="slash" style="width: 16px; height: 16px;"></i></button></a>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
+                                <td style="padding: 16px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 32px; height: 32px; background: rgba(255, 140, 0, 0.1); color: var(--secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800;">AS</div>
+                                        <div>
+                                            <div style="font-size: 0.9rem; font-weight: 600; color: var(--dark);">Alice Smith</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-muted);">alice@techsolve.elite</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Read-Only</td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">15m ago</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #10B981;">VERIFIED</span>
+                                </td>
+                                <td style="padding: 16px; display: flex; gap: 10px;">
+                                    <a href="404.html"><button style="border: none; background: none; color: var(--primary); cursor: pointer;"><i data-lucide="edit-2" style="width: 16px; height: 16px;"></i></button></a>
+                                    <a href="404.html"><button style="border: none; background: none; color: #ef4444; cursor: pointer;"><i data-lucide="slash" style="width: 16px; height: 16px;"></i></button></a>
+                                </td>
+                            </tr>
+                             <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
+                                <td style="padding: 16px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 32px; height: 32px; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800;">MB</div>
+                                        <div>
+                                            <div style="font-size: 0.9rem; font-weight: 600; color: var(--dark);">Marcus Brown</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-muted);">marcus@techsolve.elite</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Root Admin</td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Active Now</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #10B981;">VERIFIED</span>
+                                </td>
+                                <td style="padding: 16px; display: flex; gap: 10px;">
+                                    <a href="404.html"><button style="border: none; background: none; color: var(--primary); cursor: pointer;"><i data-lucide="edit-2" style="width: 16px; height: 16px;"></i></button></a>
+                                    <a href="404.html"><button style="border: none; background: none; color: #ef4444; cursor: pointer;"><i data-lucide="slash" style="width: 16px; height: 16px;"></i></button></a>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border); transition: var(--transition);">
+                                <td style="padding: 16px;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 32px; height: 32px; background: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 800;">SR</div>
+                                        <div>
+                                            <div style="font-size: 0.9rem; font-weight: 600; color: var(--dark);">Sarah Reed</div>
+                                            <div style="font-size: 0.75rem; color: var(--text-muted);">sarah@techsolve.support</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">Support Access</td>
+                                <td style="padding: 16px; font-size: 0.85rem; color: var(--text-muted);">1h ago</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; background: rgba(16, 185, 129, 0.1); color: #10B981;">VERIFIED</span>
+                                </td>
+                                <td style="padding: 16px; display: flex; gap: 10px;">
+                                    <a href="404.html"><button style="border: none; background: none; color: var(--primary); cursor: pointer;"><i data-lucide="edit-2" style="width: 16px; height: 16px;"></i></button></a>
+                                    <a href="404.html"><button style="border: none; background: none; color: #ef4444; cursor: pointer;"><i data-lucide="slash" style="width: 16px; height: 16px;"></i></button></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-premium" style="margin-top: 30px;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Primary Administrative Log</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="padding: 15px; background: #fff; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e;"></div>
+                            <div>
+                                <div style="font-size: 0.85rem; font-weight: 700;">Account Elevation: Alice Smith</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">Admin Marcus Brown • Mar 30, 10:42 PM</div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" style="width: 16px; color: var(--text-muted);"></i>
+                    </div>
+                    <div style="padding: 15px; background: #fff; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; gap: 15px; align-items: center;">
+                            <div style="width: 10px; height: 10px; border-radius: 50%; background: #f59e0b;"></div>
+                            <div>
+                                <div style="font-size: 0.85rem; font-weight: 700;">Temporary Suspension: Bob Johnson</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">System Flag Logic • Mar 30, 09:15 PM</div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" style="width: 16px; color: var(--text-muted);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- processes Section -->
+        <div class="dashboard-content-wrapper content-section" id="processes-section" style="display: none;">
+            <section class="dashboard-section-header">
+                <div>
+                    <h1 style="letter-spacing: -0.5px; font-weight: 800; margin-bottom: 5px;">Global Ledger</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Real-time institutional transaction monitoring.</p>
+                </div>
+                <a href="404.html"><button class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem; border-radius: 10px;"><i data-lucide="download-cloud"></i> Export CSV</button></a>
+            </section>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div class="card-premium">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h4 style="font-size: 0.85rem; color: var(--text-muted);">Regional Liquidity Nodes</h4>
+                        <i data-lucide="globe" style="width: 16px; color: var(--primary);"></i>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 5px;">
+                                <span>North America (US-01)</span>
+                                <span style="font-weight: 800;">$85.4M</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 5px;">
+                                <span>Europe (EU-02)</span>
+                                <span style="font-weight: 800;">$42.9M</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 30%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-premium" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                    <div style="width: 60px; height: 60px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 15px;"><i data-lucide="check-circle" style="width: 30px; height: 30px;"></i></div>
+                    <h4 style="margin: 0; font-size: 1.1rem;">Transaction Health</h4>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">99.9% Migration Success Rate</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                <div class="card-premium" style="padding: 15px;">
+                    <p style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px;">24H VOLUME</p>
+                    <h4 style="margin: 0; font-size: 1.25rem;">$24.8M</h4>
+                    <span style="color: #10B981; font-size: 0.7rem;">+12% vs avg</span>
+                </div>
+                <div class="card-premium" style="padding: 15px;">
+                    <p style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px;">VALUE AT RISK</p>
+                    <h4 style="margin: 0; font-size: 1.25rem;">$124.5K</h4>
+                    <span style="color: #ef4444; font-size: 0.7rem;">+0.5% threshold</span>
+                </div>
+                <div class="card-premium" style="padding: 15px;">
+                    <p style="font-size: 0.7rem; font-weight: 800; color: var(--text-muted); margin-bottom: 5px;">VELOCITY RATIO</p>
+                    <h4 style="margin: 0; font-size: 1.25rem;">1.42</h4>
+                    <span style="color: #10B981; font-size: 0.7rem;">Optimized</span>
+                </div>
+            </div>
+
+            <div class="card-premium">
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                        <thead>
+                            <tr style="text-align: left; border-bottom: 2px solid var(--border);">
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">TXID</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Type</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Origin</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Destination</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Delta</th>
+                                <th style="padding: 12px 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 16px; font-family: 'Montserrat'; font-size: 0.8rem; color: var(--text-muted);">#ID-9942X</td>
+                                <td style="padding: 16px; font-size: 0.8rem; font-weight: 600;">Cross-Border Node</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Node User #8842</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">EU-West Gateway</td>
+                                <td style="padding: 16px; font-size: 1rem; font-weight: 800; color: #ef4444;">-$250,000.00</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; background: rgba(239, 68, 68, 0.1); color: #ef4444;">FLAGGED</span>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 16px; font-family: 'Montserrat'; font-size: 0.8rem; color: var(--text-muted);">#ID-9943A</td>
+                                <td style="padding: 16px; font-size: 0.8rem; font-weight: 600;">Institutional Swap</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Liquidity Node #2</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Asset Pool Beta</td>
+                                <td style="padding: 16px; font-size: 1rem; font-weight: 800; color: #10B981;">+$4.5M</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; background: rgba(16, 185, 129, 0.1); color: #10B981;">SUCCESS</span>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 16px; font-family: 'Montserrat'; font-size: 0.8rem; color: var(--text-muted);">#ID-9944B</td>
+                                <td style="padding: 16px; font-size: 0.8rem; font-weight: 600;">System Chargeback</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Gateway V3</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Node User #1201</td>
+                                <td style="padding: 16px; font-size: 1rem; font-weight: 800; color: #f59e0b;">+$12,400.00</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; background: rgba(245, 158, 11, 0.1); color: #f59e0b;">PENDING</span>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border);">
+                                <td style="padding: 16px; font-family: 'Montserrat'; font-size: 0.8rem; color: var(--text-muted);">#ID-9945F</td>
+                                <td style="padding: 16px; font-size: 0.8rem; font-weight: 600;">Vault Settlement</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Offline Vault B</td>
+                                <td style="padding: 16px; font-size: 0.85rem;">Corporate Node #4</td>
+                                <td style="padding: 16px; font-size: 1rem; font-weight: 800; color: #10B981;">+$1.2M</td>
+                                <td style="padding: 16px;">
+                                    <span style="padding: 4px 10px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; background: rgba(16, 185, 129, 0.1); color: #10B981;">SUCCESS</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-premium" style="margin-top: 30px; background: #FEF2F2; border-color: #FEE2E2;">
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <div style="width: 50px; height: 50px; background: #EF4444; color: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center;"><i data-lucide="alert-octagon"></i></div>
+                    <div>
+                        <h4 style="margin: 0; color: #991B1B;">Anomalous Migration Monitor</h4>
+                        <p style="margin: 5px 0 0; color: #EF4444; font-size: 0.85rem;">3 processes currently flagged for manual vetting by support nodes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Vault Section -->
+        <div class="dashboard-content-wrapper content-section" id="security-section" style="display: none;">
+            <section class="dashboard-section-header">
+                <div>
+                    <h1 style="letter-spacing: -0.5px; font-weight: 800; margin-bottom: 5px;">Security Intelligence</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Advanced threat detection and vault protection controls.</p>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Threat Monitoring</h3>
+                    <div style="height: 150px; background: #fafafa; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                        <svg viewBox="0 0 100 40" style="width: 100%; height: 100%; position: absolute;">
+                            <path d="M0,35 Q20,5 40,30 T80,10 T100,25" fill="none" stroke="var(--primary)" stroke-width="2" />
+                        </svg>
+                        <div style="z-index: 1; text-align: center;">
+                            <span style="font-size: 1.5rem; font-weight: 800; color: var(--dark);">0 DETECTIONS</span>
+                            <p style="font-size: 0.7rem; color: var(--text-muted); margin: 0;">In the last 60 minutes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Vault Integrity</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.85rem;">Hardware HSM Status</span>
+                            <span style="padding: 4px 10px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">STABLE</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.85rem;">Cold Storage Sync</span>
+                            <span style="padding: 4px 10px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">SYNCHRONIZED</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.85rem;">Encryption Key Rotation</span>
+                            <span style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted);">Last: 12h ago</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-premium" style="display: flex; flex-direction: column; gap: 15px;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 5px;">Vulnerability Scan</h3>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-top: 10px;">
+                        <span style="font-weight: 700; color: #10B981;">NO CRITICAL VULNERABILITIES</span>
+                        <span style="color: var(--text-muted);">98% Safe</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 98%; background: #10B981;"></div></div>
+                    <p style="font-size: 0.7rem; color: var(--text-muted); margin: 0;">Scanning Core API Gateways and Settlement Nodes...</p>
+                    <a href="404.html"><button class="btn btn-secondary" style="margin-top: 10px; width: 100%; padding: 10px; font-size: 0.8rem; border-color: var(--primary); color: var(--primary);">Relaunch Scan</button></a>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Active Firewall Rules</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="text-align: left; border-bottom: 1px solid var(--border); font-size: 0.75rem; color: var(--text-muted);">
+                                    <th style="padding: 10px;">PROTOCOL</th>
+                                    <th style="padding: 10px;">SOURCE</th>
+                                    <th style="padding: 10px;">POLICY</th>
+                                    <th style="padding: 10px;">HITS</th>
+                                </tr>
+                            </thead>
+                            <tbody style="font-size: 0.85rem;">
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 10px; font-weight: 700;">TCP / 443</td>
+                                    <td style="padding: 10px;">Global (0.0.0.0/0)</td>
+                                    <td style="padding: 10px; color: #10B981;">ALLOW</td>
+                                    <td style="padding: 10px;">14.2M</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 10px; font-weight: 700;">SSH / 22</td>
+                                    <td style="padding: 10px;">Admin-Jump-01</td>
+                                    <td style="padding: 10px; color: #10B981;">ALLOW</td>
+                                    <td style="padding: 10px;">1.4K</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 700;">ALL</td>
+                                    <td style="padding: 10px;">Blacklisted IPs</td>
+                                    <td style="padding: 10px; color: #ef4444;">DROP</td>
+                                    <td style="padding: 10px;">854</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Biometric Access Logs</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border); color: var(--text-muted);">
+                                    <th style="padding: 10px; text-align: left;">Identity</th>
+                                    <th style="padding: 10px; text-align: left;">Method</th>
+                                    <th style="padding: 10px; text-align: left;">Site</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 10px; font-weight: 700;">Admin JD</td>
+                                    <td style="padding: 10px;">FaceID</td>
+                                    <td style="padding: 10px; color: #10B981;">NY-E-1</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px; font-weight: 700;">Support SR</td>
+                                    <td style="padding: 10px;">FP-Auth</td>
+                                    <td style="padding: 10px; color: #10B981;">LDN-W-2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="404.html"><button class="btn btn-secondary" style="width: 100%; margin-top: 20px; font-size: 0.8rem;">Emergency System Lockdown</button></a>
+                    <div style="margin-top: 15px; text-align: center; font-size: 0.7rem; color: var(--text-muted);">* Lock status: <span style="color: #10B981; font-weight: 700;">UNLOCKED</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Server Health Section -->
+        <div class="dashboard-content-wrapper content-section" id="health-section" style="display: none;">
+            <section class="dashboard-section-header">
+                <div>
+                    <h1 style="letter-spacing: -0.5px; font-weight: 800; margin-bottom: 5px;">Node Performance</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Granular health metrics across system clusters.</p>
+                </div>
+            </section>
+
+            <div class="dashboard-grid">
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Computing Cluster A</h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                                <span>CPU LOAD (N-A1)</span>
+                                <span style="font-weight: 700;">42%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 42%;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                                <span>MEMORY SATURATION</span>
+                                <span style="font-weight: 700;">68%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 68%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Computing Cluster B (Failover)</h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                                <span>CPU LOAD (N-B1)</span>
+                                <span style="font-weight: 700;">12%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 12%; background: #10B981;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                                <span>REPLICATION DELTS</span>
+                                <span style="font-weight: 700; color: #10B981;">< 1ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Infrastructure Asset Health</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px;">
+                                <span>SSD Array Utilization</span>
+                                <span style="font-weight: 800;">82%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px;">
+                                <span>DRAM Saturation</span>
+                                <span style="font-weight: 800;">45%</span>
+                            </div>
+                            <div class="progress-track"><div class="progress-fill" style="width: 45%; background: var(--secondary);"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-premium">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Microservice Status Matrix</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                        <div style="padding: 10px; background: var(--light-bg); border-radius: 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></div>
+                            <span>Auth-Svc</span>
+                        </div>
+                        <div style="padding: 10px; background: var(--light-bg); border-radius: 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></div>
+                            <span>Ledger-API</span>
+                        </div>
+                        <div style="padding: 10px; background: var(--light-bg); border-radius: 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #22c55e;"></div>
+                            <span>Notif-Node</span>
+                        </div>
+                        <div style="padding: 10px; background: var(--light-bg); border-radius: 8px; font-size: 0.75rem; display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 6px; height: 6px; border-radius: 50%; background: #f59e0b;"></div>
+                            <span>Swift-Proxy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-premium" style="margin-top: 30px;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 20px;">Uptime Intelligence Dashboard</h3>
+                <div style="height: 100px; display: flex; align-items: flex-end; gap: 4px;">
+                    <div style="flex: 1; height: 80%; background: #10B981; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 90%; background: #10B981; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 85%; background: #10B981; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 70%; background: #f59e0b; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 95%; background: #10B981; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 100%; background: #10B981; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 90%; background: #10B981; border-radius: 2px;"></div>
+                    <div style="flex: 1; height: 80%; background: #10B981; border-radius: 2px;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.7rem; color: var(--text-muted);">
+                    <span>30 days ago</span>
+                    <span>System Stability: 99.98%</span>
+                    <span>Today</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Infrastructure Section -->
+        <div class="dashboard-content-wrapper content-section" id="infrastructure-section" style="display: none;">
+            <section class="dashboard-section-header">
+                <div>
+                    <h1 style="letter-spacing: -0.5px; font-weight: 800; margin-bottom: 5px;">System Configuration</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Global infrastructure and API gateway settings.</p>
+                </div>
+            </section>
+
+            <div class="card-premium" style="margin-bottom: 30px;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 25px;">Regional Infrastructure Nodes</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                    <div style="padding: 15px; background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="font-weight: 800; font-size: 0.75rem;">US-EAST-1</span>
+                            <div style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 10px #10B981;"></div>
+                        </div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted);">Active Connections: 45.2K</div>
+                    </div>
+                    <div style="padding: 15px; background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="font-weight: 800; font-size: 0.75rem;">EU-WEST-2</span>
+                            <div style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 10px #10B981;"></div>
+                        </div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted);">Active Connections: 32.8K</div>
+                    </div>
+                    <div style="padding: 15px; background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span style="font-weight: 800; font-size: 0.75rem;">ASIA-SOUTHEAST-1</span>
+                            <div style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 10px #f59e0b;"></div>
+                        </div>
+                        <div style="font-size: 0.7rem; color: var(--text-muted);">Maintenance Required</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding: 20px; background: #E0F2FE; border-radius: 16px; border: 1px solid #BAE6FD; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="margin: 0; color: #0369A1;">Global Scaling Policy</h4>
+                        <p style="margin: 5px 0 0; color: #0EA5E9; font-size: 0.85rem;">Automatic traffic redistribution enabled across all 12 edge clusters.</p>
+                    </div>
+                    <span style="padding: 6px 12px; background: #0369A1; color: #fff; border-radius: 8px; font-size: 0.75rem; font-weight: 800;">AUTO-SCALE ON</span>
+                </div>
+            </div>
+
+            <div class="card-premium" style="max-width: 850px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 20px;">API Gateway & Protocols</h3>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.9rem;">Main Endpoint (v1.4)</span>
+                                <span style="color: #10B981; font-weight: 700; font-size: 0.75rem;">ONLINE</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.9rem;">Legacy Wrapper (v1.2)</span>
+                                <span style="color: #f59e0b; font-weight: 700; font-size: 0.75rem;">DEPRECATED</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.9rem;">Websocket Stream</span>
+                                <span style="color: #10B981; font-weight: 700; font-size: 0.75rem;">ONLINE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 20px;">SSL/TLS Certificates</h3>
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div style="padding: 12px; background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                                <div style="font-size: 0.85rem; font-weight: 700;">api.techsolve.elite</div>
+                                <span style="font-size: 0.65rem; color: #10B981; font-weight: 800;">EXPIRES IN 245 DAYS</span>
+                            </div>
+                            <div style="padding: 12px; background: var(--light-bg); border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                                <div style="font-size: 0.85rem; font-weight: 700;">vault.techsolve.elite</div>
+                                <span style="font-size: 0.65rem; color: #f59e0b; font-weight: 800;">EXPIRES IN 12 DAYS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-premium" style="margin-top: 30px; border: none; background: #fafafa; padding: 25px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 1.1rem; margin: 0;">Global Edge Performance (CDN)</h3>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Avg Latency: 14ms</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
+                        <div style="padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; display: flex; justify-content: space-between;">
+                            <span style="font-size: 0.8rem; font-weight: 700;">Frankfurt</span>
+                            <span style="font-size: 0.8rem; color: #10B981;">8ms</span>
+                        </div>
+                        <div style="padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; display: flex; justify-content: space-between;">
+                            <span style="font-size: 0.8rem; font-weight: 700;">Singapore</span>
+                            <span style="font-size: 0.8rem; color: #10B981;">22ms</span>
+                        </div>
+                        <div style="padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; display: flex; justify-content: space-between;">
+                            <span style="font-size: 0.8rem; font-weight: 700;">Tokyo</span>
+                            <span style="font-size: 0.8rem; color: #10B981;">18ms</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="404.html"><button class="btn btn-primary" style="margin-top: 40px; width: 100%;">Initialize Global Infrastructure Sync</button></a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Init Lucide
+        lucide.createIcons();
+
+        // Email Display from Registration
+        const savedEmail = localStorage.getItem('bankio_email');
+        if (savedEmail) {
+            document.getElementById('userEmailDisplay').innerText = savedEmail;
+        }
+
+        // Responsive Sidebar
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Section Switching Logic
+        const navLinks = document.querySelectorAll('.sidebar-menu a[data-section]');
+        const sections = document.querySelectorAll('.content-section');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetSection = link.getAttribute('data-section');
+
+                // Update Active Link
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Show/Hide Sections
+                sections.forEach(section => {
+                    if (section.id === `${targetSection}-section`) {
+                        section.style.display = 'block';
+                        // Re-trigger reveal animation if needed
+                        section.classList.add('active');
+                    } else {
+                        section.style.display = 'none';
+                        section.classList.remove('active');
+                    }
+                });
+
+                // Close sidebar on mobile after clicking
+                if (window.innerWidth <= 991) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

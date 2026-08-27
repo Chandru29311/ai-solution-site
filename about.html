@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | AI Solution</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="stackly-loader"><div class="stackly-network"><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div></div><div class="stackly-text">STACKLY</div></div>
+
+    <header class="sticky">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" class="logo-icon" style="height: 40px; vertical-align: middle;">
+
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+            <div class="header-btns">
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+            <button id="navToggle" class="nav-toggle">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <img src="assets/about_hero_bg.webp" alt="Hero Background" class="hero-video" style="object-fit: cover; width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: -1;" />
+        <div class="hero-overlay"></div>
+        <div class="container text-center">
+            <h1 class="reveal" style="font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 25px; color: white;">Architecting the
+                <br><span
+                    style="background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">technological
+                    Frontier</span></h1>
+            <p class="reveal"
+                style="font-size: 1.25rem; opacity: 0.9; max-width: 800px; margin: 0 auto; font-weight: 300;">We are
+                more than a tech partner. We are a technology powerhouse dedicated to democratizing global asset management
+                through algorithmic precision.</p>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <style>
+            .ai-story-img-wrapper {
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+                position: relative;
+                transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-story-img-wrapper::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                box-shadow: inset 0 0 0 2px rgba(255,107,0,0);
+                border-radius: 20px;
+                transition: all 0.6s ease;
+                pointer-events: none;
+            }
+            .ai-story-img-wrapper:hover {
+                transform: translateY(-10px) rotate(1deg);
+                box-shadow: 0 25px 50px rgba(255,107,0,0.15);
+            }
+            .ai-story-img-wrapper:hover::after {
+                box-shadow: inset 0 0 0 4px rgba(255,107,0,0.5);
+            }
+            .ai-story-img {
+                width: 100%;
+                max-height: 500px;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-story-img-wrapper:hover .ai-story-img {
+                transform: scale(1.1);
+            }
+            .ai-mv-card {
+                padding: 25px;
+                border-radius: 16px;
+                background: #f8f9fc;
+                border: 1px solid rgba(0,0,0,0.05);
+                transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-mv-card:hover {
+                background: #ffffff;
+                box-shadow: 0 15px 35px rgba(255,107,0,0.1);
+                border-color: rgba(255,107,0,0.3);
+                transform: translateY(-5px);
+            }
+            .ai-mv-card h3 {
+                color: var(--primary, #ff6b00);
+                margin-bottom: 15px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+        </style>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 50px; align-items: center;">
+                <div class="reveal">
+                    <div class="ai-story-img-wrapper">
+                        <img src="assets/ai_company_story.webp" alt="TechSolve AI Research" class="ai-story-img">
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px;">OUR STORY</h4>
+                    <h2 style="margin-bottom: 25px; font-size: 2.5rem; font-weight: 800; color: var(--dark, #111);">20 Years of AI Excellence</h2>
+                    <p style="color: var(--text-muted, #666); margin-bottom: 20px; font-size: 1.1rem; line-height: 1.7;">
+                        Founded in 2006, TechSolve started with a mission to pioneer artificial intelligence research. Over the years, we have grown into a leading AI laboratory, deploying cutting-edge machine learning models for millions of enterprise customers.
+                    </p>
+                    <p style="color: var(--text-muted, #666); margin-bottom: 30px; font-size: 1.1rem; line-height: 1.7;">
+                        Our focus has always been on leveraging neural networks to make complex data processing more accurate, secure, and infinitely scalable. We believe that AI should be a tool for human empowerment, not just a technological marvel.
+                    </p>
+                    <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                        <div class="ai-mv-card" style="flex: 1; min-width: 200px;">
+                            <h3><i class="fa-solid fa-rocket"></i> Mission</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted, #666); line-height: 1.6; margin: 0;">To provide innovative and secure AI solutions that drive algorithmic breakthroughs and exponential business growth.</p>
+                        </div>
+                        <div class="ai-mv-card" style="flex: 1; min-width: 200px;">
+                            <h3><i class="fa-solid fa-eye"></i> Vision</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted, #666); line-height: 1.6; margin: 0;">To be the world's most advanced artificial intelligence partner, redefining the frontier of deep learning and automated intelligence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section class="section-padding" style="background-color: var(--white);">
+        <style>
+            .ai-team-card {
+                padding: 30px 20px;
+                border-radius: 20px;
+                background: #ffffff;
+                transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+                border: 1px solid transparent;
+            }
+            .ai-team-card:hover {
+                transform: translateY(-15px);
+                box-shadow: 0 20px 40px rgba(255,107,0,0.1);
+                border: 1px solid rgba(255,107,0,0.2);
+            }
+            .ai-team-img-wrap {
+                width: 160px;
+                height: 160px;
+                margin: 0 auto 25px;
+                border-radius: 50%;
+                padding: 5px;
+                background: linear-gradient(135deg, #eee, #ddd);
+                transition: all 0.5s ease;
+                position: relative;
+            }
+            .ai-team-card:hover .ai-team-img-wrap {
+                background: linear-gradient(135deg, #ff6b00, #ff8c33);
+                transform: scale(1.05);
+            }
+            .ai-team-img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 4px solid #fff;
+            }
+            .ai-team-name {
+                margin-bottom: 5px;
+                transition: color 0.3s ease;
+            }
+            .ai-team-card:hover .ai-team-name {
+                color: var(--primary, #ff6b00);
+            }
+        </style>
+        <div class="container text-center">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px;">WHO WE ARE</h4>
+            <h2 style="margin-bottom: 50px; font-weight: 800;">Our Leadership Team</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="ai-team-card reveal">
+                    <div class="ai-team-img-wrap">
+                        <img src="assets/david_miller.webp" alt="David Miller CEO" class="ai-team-img">
+                    </div>
+                    <h3 class="ai-team-name">David Miller</h3>
+                    <p style="color: var(--primary); font-weight: 600;">Chief Executive Officer</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 15px; line-height: 1.6;">David has over 25 years of experience in AI research and neural network architecture.</p>
+                </div>
+                <div class="ai-team-card reveal">
+                    <div class="ai-team-img-wrap">
+                        <img src="assets/sarah_chen.webp" alt="Sarah Chen CTO" class="ai-team-img">
+                    </div>
+                    <h3 class="ai-team-name">Sarah Chen</h3>
+                    <p style="color: var(--primary); font-weight: 600;">Chief Technical Officer</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 15px; line-height: 1.6;">Sarah leads our technical vision, focusing on deep learning models and generative AI systems.</p>
+                </div>
+                <div class="ai-team-card reveal">
+                    <div class="ai-team-img-wrap">
+                        <img src="assets/michael_ross.webp" alt="Michael Ross COO" class="ai-team-img">
+                    </div>
+                    <h3 class="ai-team-name">Michael Ross</h3>
+                    <p style="color: var(--primary); font-weight: 600;">Chief Operating Officer</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 15px; line-height: 1.6;">Michael ensures our global GPU clusters and AI inference pipelines run flawlessly.</p>
+                </div>
+                <div class="ai-team-card reveal">
+                    <div class="ai-team-img-wrap">
+                        <img src="assets/elena_rodriguez.webp" alt="Elena Rodriguez Head of AI Ethics" class="ai-team-img">
+                    </div>
+                    <h3 class="ai-team-name">Elena Rodriguez</h3>
+                    <p style="color: var(--primary); font-weight: 600;">Head of AI Ethics</p>
+                    <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 15px; line-height: 1.6;">Elena manages our algorithmic alignment frameworks and ensures absolute AI safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <style>
+            .ai-value-card {
+                padding: 40px 30px;
+                background: #fff;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                border: 2px solid transparent;
+                transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                position: relative;
+                overflow: hidden;
+            }
+            .ai-value-card::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #ff6b00, #ff8c33);
+                transform: scaleX(0);
+                transition: transform 0.4s ease;
+            }
+            .ai-value-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 40px rgba(255,107,0,0.1);
+                border-color: rgba(255,107,0,0.1);
+            }
+            .ai-value-card:hover::before {
+                transform: scaleX(1);
+            }
+            .ai-value-img-wrap {
+                margin-bottom: 25px;
+                width: 130px;
+                height: 130px;
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-value-card:hover .ai-value-img-wrap {
+                transform: scale(1.1) rotate(2deg);
+            }
+            .ai-value-img-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .ai-value-card h3 {
+                font-weight: 700;
+                color: var(--dark);
+                margin-bottom: 15px;
+            }
+        </style>
+        <div class="container text-center">
+            <h2 style="margin-bottom: 50px; font-weight: 800; font-size: 2.5rem;">Our Core Values</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="ai-value-card reveal">
+                    <div class="ai-value-img-wrap"><img src="assets/value_security.webp" alt="AI Security"></div>
+                    <h3>Security</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Your data safety is our top priority. We use air-gapped encryption and multi-factor authentication for all AI pipelines.</p>
+                </div>
+                <div class="ai-value-card reveal">
+                    <div class="ai-value-img-wrap"><img src="assets/value_transparency.webp" alt="Algorithmic Transparency"></div>
+                    <h3>Transparency</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Explainable AI models. We believe in clear algorithmic communication and honest neural network processing.</p>
+                </div>
+                <div class="ai-value-card reveal">
+                    <div class="ai-value-img-wrap"><img src="assets/value_innovation.webp" alt="AI Innovation"></div>
+                    <h3>Innovation</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Constantly evolving our deep learning tools to provide a seamless, state-of-the-art enterprise AI experience.</p>
+                </div>
+                <div class="ai-value-card reveal">
+                    <div class="ai-value-img-wrap"><img src="assets/value_community.webp" alt="AI Global Community"></div>
+                    <h3>Community</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Supporting local tech hubs and contributing to global open-source artificial intelligence literacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animation Video Section -->
+    <section class="section-padding" style="background: var(--dark); color: #fff;">
+        <style>
+            .ai-precision-img-wrap {
+                position: relative;
+                border-radius: 24px;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+                border: 1px solid rgba(255,255,255,0.1);
+                transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-precision-img-wrap::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                box-shadow: inset 0 0 0 2px rgba(255,107,0,0);
+                border-radius: 24px;
+                transition: all 0.5s ease;
+                pointer-events: none;
+            }
+            .ai-precision-img-wrap:hover {
+                box-shadow: 0 30px 60px rgba(255,107,0,0.25);
+                transform: scale(1.02);
+            }
+            .ai-precision-img-wrap:hover::after {
+                box-shadow: inset 0 0 0 4px rgba(255,107,0,0.6);
+            }
+            .ai-precision-img {
+                width: 100%;
+                max-height: 500px;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-precision-img-wrap:hover .ai-precision-img {
+                transform: scale(1.08) rotate(1deg);
+            }
+            .ai-stat-box {
+                text-align: center;
+                padding: 15px;
+                border-radius: 12px;
+                background: rgba(255,255,255,0.02);
+                border: 1px solid rgba(255,255,255,0.05);
+                transition: all 0.4s ease;
+                flex: 1;
+                min-width: 120px;
+            }
+            .ai-stat-box h3 {
+                font-size: 2.2rem;
+                margin-bottom: 5px;
+                transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            .ai-stat-box:hover {
+                background: rgba(255,255,255,0.05);
+                border-color: rgba(255,107,0,0.3);
+                transform: translateY(-5px);
+            }
+            .ai-stat-box:hover h3 {
+                transform: scale(1.1);
+            }
+        </style>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 50px; align-items: center;">
+                <div class="reveal">
+                    <div class="ai-precision-img-wrap">
+                        <img src="assets/ai_operational_precision.webp" alt="AI Algorithmic Precision" class="ai-precision-img">
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px;">OPERATIONAL EXCELLENCE</h4>
+                    <h2 style="margin-bottom: 25px; color: #fff; font-size: 2.5rem; font-weight: 800;">Visualizing Algorithmic Precision</h2>
+                    <p style="opacity: 0.8; margin-bottom: 30px; font-size: 1.05rem; line-height: 1.7;">
+                        Our proprietary deep learning architectures process millions of data points in real-time, ensuring that every inference request is executed with surgical precision and zero hallucinations.
+                    </p>
+                    <div style="display: flex; gap: 20px; margin-top: 30px; flex-wrap: wrap;">
+                        <div class="ai-stat-box">
+                            <h3 style="color: var(--primary, #ff6b00);">99.9%</h3>
+                            <p style="font-size: 0.8rem; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase;">Model Accuracy</p>
+                        </div>
+                        <div class="ai-stat-box">
+                            <h3 style="color: var(--secondary, #ff8c33);">10ms</h3>
+                            <p style="font-size: 0.8rem; opacity: 0.7; letter-spacing: 1px; text-transform: uppercase;">Inference Latency</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TechSolve Timeline Section -->
+    <section class="section-padding" style="background-color: var(--light-bg); text-align: center;">
+        <style>
+            .ai-timeline-container {
+                max-width: 800px;
+                margin: 0 auto;
+                text-align: left;
+                position: relative;
+            }
+            .ai-timeline-container::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 45px;
+                width: 2px;
+                background: linear-gradient(180deg, rgba(255,107,0,0) 0%, rgba(255,107,0,0.3) 10%, rgba(255,107,0,0.3) 90%, rgba(255,107,0,0) 100%);
+                z-index: 0;
+            }
+            .ai-timeline-item {
+                display: flex;
+                gap: 40px;
+                align-items: center;
+                padding: 25px 30px;
+                border-radius: 20px;
+                position: relative;
+                z-index: 1;
+                transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                background: transparent;
+                border: 1px solid transparent;
+                margin-bottom: 20px;
+            }
+            .ai-timeline-item:hover {
+                background: #ffffff;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+                border-color: rgba(255,107,0,0.1);
+                transform: translateX(10px);
+            }
+            .ai-timeline-year {
+                font-size: 2.2rem;
+                font-weight: 800;
+                color: var(--primary, #ff6b00);
+                min-width: 100px;
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                position: relative;
+                background: var(--light-bg);
+                padding: 10px 0;
+                text-align: right;
+            }
+            .ai-timeline-item:hover .ai-timeline-year {
+                transform: scale(1.15);
+                color: var(--secondary, #ff8c33);
+                text-shadow: 0 0 15px rgba(255,107,0,0.3);
+            }
+            .ai-timeline-content {
+                flex: 1;
+            }
+            .ai-timeline-content h3 {
+                font-size: 1.4rem;
+                margin-bottom: 8px;
+                color: var(--dark);
+                transition: color 0.3s ease;
+            }
+            .ai-timeline-item:hover .ai-timeline-content h3 {
+                color: var(--primary, #ff6b00);
+            }
+            .ai-timeline-content p {
+                color: var(--text-muted);
+                line-height: 1.6;
+                margin: 0;
+            }
+            @media (max-width: 768px) {
+                .ai-timeline-container::before {
+                    left: 20px;
+                }
+                .ai-timeline-item {
+                    flex-direction: column;
+                    gap: 15px;
+                    align-items: flex-start;
+                    padding: 20px;
+                }
+                .ai-timeline-year {
+                    text-align: left;
+                    padding: 0;
+                    min-width: auto;
+                }
+            }
+        </style>
+        <div class="container">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px;">OUR JOURNEY</h4>
+            <h2 style="margin-bottom: 60px; font-weight: 800; font-size: 2.5rem;">Key Milestones</h2>
+            <div class="ai-timeline-container">
+                <div class="ai-timeline-item reveal">
+                    <div class="ai-timeline-year">2006</div>
+                    <div class="ai-timeline-content">
+                        <h3>Foundation</h3>
+                        <p>TechSolve was founded in New York with a simple goal: pioneering neural network research for enterprise solutions.</p>
+                    </div>
+                </div>
+                <div class="ai-timeline-item reveal">
+                    <div class="ai-timeline-year">2012</div>
+                    <div class="ai-timeline-content">
+                        <h3>Global Expansion</h3>
+                        <p>Opened our first European GPU computing center in London, seamlessly deploying AI inference models to 1 million users.</p>
+                    </div>
+                </div>
+                <div class="ai-timeline-item reveal">
+                    <div class="ai-timeline-year">2018</div>
+                    <div class="ai-timeline-content">
+                        <h3>Deep Learning Integration</h3>
+                        <p>Launched our industry-leading computer vision algorithms and natural language processing (NLP) architectures.</p>
+                    </div>
+                </div>
+                <div class="ai-timeline-item reveal">
+                    <div class="ai-timeline-year">2024</div>
+                    <div class="ai-timeline-content">
+                        <h3>Open-Source AI Award</h3>
+                        <p>Recognized globally as the world's most innovative partner in generative AI deployment and ethical alignment frameworks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability & ESG Section -->
+    <section class="section-padding">
+        <style>
+            .ai-eco-img-wrap {
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+                border: 2px solid transparent;
+            }
+            .ai-eco-img-wrap:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 30px 60px rgba(46, 204, 113, 0.2);
+                border-color: rgba(46, 204, 113, 0.3);
+            }
+            .ai-eco-img {
+                width: 100%;
+                max-width: 500px;
+                display: block;
+                margin: 0 auto;
+                transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-eco-img-wrap:hover .ai-eco-img {
+                transform: scale(1.05);
+            }
+            .ai-eco-box {
+                padding: 25px;
+                background: var(--light-bg);
+                border-radius: 12px;
+                border: 1px solid rgba(0,0,0,0.05);
+                transition: all 0.4s ease;
+                position: relative;
+                overflow: hidden;
+            }
+            .ai-eco-box::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; right: 0;
+                height: 3px;
+                background: linear-gradient(90deg, #2ecc71, #27ae60);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.4s ease;
+            }
+            .ai-eco-box:hover {
+                background: #ffffff;
+                box-shadow: 0 15px 30px rgba(46, 204, 113, 0.1);
+                transform: translateY(-5px);
+            }
+            .ai-eco-box:hover::before {
+                transform: scaleX(1);
+            }
+        </style>
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 50px; align-items: center;">
+                <div class="reveal">
+                    <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">COMMITMENT</h4>
+                    <h2 style="margin-bottom: 25px; font-size: 2.5rem; font-weight: 800;">Sustainable AI Infrastructure</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; line-height: 1.7;">
+                        We believe that the exponential growth of artificial intelligence must go hand-in-hand with environmental responsibility. Our eco-friendly algorithms and green energy infrastructure are integrated into every inference pipeline.
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px;">
+                        <div class="ai-eco-box">
+                            <h3 style="color: var(--primary, #ff6b00); font-size: 1.3rem; margin-bottom: 10px;">Green Datacenters</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5;">Transitioning 100% of our GPU computing clusters to renewable energy sources by 2030.</p>
+                        </div>
+                        <div class="ai-eco-box">
+                            <h3 style="color: var(--secondary, #ff8c33); font-size: 1.3rem; margin-bottom: 10px;">Open-Source Ethics</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5;">Empowering 10 million developers with accessible, safe, and aligned AI model architectures.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="ai-eco-img-wrap">
+                        <img src="assets/ai_sustainability.webp" alt="Sustainable AI Infrastructure" class="ai-eco-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Partner Showcase Section -->
+    <!-- <section class="section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h4 style="color: var(--secondary); margin-bottom: 15px; letter-spacing: 2px;">NETWORK</h4>
+                <h2>Strategic Tech Partners</h2>
+            </div>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; align-items: center; justify-items: center;">
+                <div data-aos="zoom-in" style="padding: 20px; background: rgba(0,112,186,0.1); border-radius: 20px; border: 1px solid rgba(0,112,186,0.2); transition: transform 0.3s ease;">
+                    <img src="assets/partner_visa_it.webp" alt="Visa" style="height: 50px; filter: none; opacity: 1;">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="100" style="padding: 20px; background: rgba(103,114,229,0.1); border-radius: 20px; border: 1px solid rgba(103,114,229,0.2); transition: transform 0.3s ease;">
+                    <img src="assets/partner_stripe_it.webp" alt="Stripe" style="height: 40px; filter: none; opacity: 1;">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="200" style="padding: 20px; background: rgba(0,38,99,0.1); border-radius: 20px; border: 1px solid rgba(0,38,99,0.2); transition: transform 0.3s ease;">
+                    <img src="assets/partner_amex_it.webp" alt="Amex" style="height: 50px; filter: none; opacity: 1;">
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="300" style="padding: 20px; background: rgba(255, 107, 0, 0.1); border-radius: 20px; border: 1px solid rgba(255, 107, 0, 0.2); transition: transform 0.3s ease;">
+                    <img src="assets/logo.webp" alt="TechSolve" style="height: 40px; filter: none; opacity: 1;">
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Enterprise FAQ Section -->
+    <section class="section-padding" style="background: var(--light-bg);">
+        <style>
+            .ai-faq-card {
+                background: #ffffff;
+                border-radius: 16px;
+                margin-bottom: 20px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+                transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+                overflow: hidden;
+                border: 1px solid transparent;
+                position: relative;
+            }
+            .ai-faq-card:hover {
+                box-shadow: 0 15px 30px rgba(255,107,0,0.1);
+                border: 1px solid rgba(255,107,0,0.2);
+                transform: translateY(-3px);
+            }
+            .ai-faq-header {
+                padding: 25px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: default;
+                background: transparent;
+            }
+            .ai-faq-title {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--dark);
+                margin: 0;
+                transition: color 0.3s ease;
+            }
+            .ai-faq-card:hover .ai-faq-title {
+                color: var(--primary, #ff6b00);
+            }
+            .ai-faq-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: rgba(255,107,0,0.1);
+                color: var(--primary, #ff6b00);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.4s ease;
+                font-weight: bold;
+            }
+            .ai-faq-card:hover .ai-faq-icon {
+                background: var(--primary, #ff6b00);
+                color: #ffffff;
+                transform: rotate(180deg);
+            }
+            .ai-faq-body {
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                padding: 0 25px;
+                transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+            .ai-faq-card:hover .ai-faq-body {
+                max-height: 200px;
+                opacity: 1;
+                padding: 0 25px 25px 25px;
+            }
+            .ai-faq-text {
+                color: var(--text-muted);
+                margin: 0;
+                line-height: 1.6;
+                padding-top: 15px;
+                border-top: 1px solid rgba(0,0,0,0.05);
+            }
+        </style>
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h4 style="color: var(--secondary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">INFORMATION</h4>
+                <h2 style="font-weight: 800; font-size: 2.5rem;">About TechSolve Infrastructure</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="ai-faq-card reveal">
+                    <div class="ai-faq-header">
+                        <h3 class="ai-faq-title">Where is the physical infrastructure located?</h3>
+                        <div class="ai-faq-icon">↓</div>
+                    </div>
+                    <div class="ai-faq-body">
+                        <p class="ai-faq-text">Our core GPU inference nodes are distributed across five primary global regions: North America, EU (Frankfurt), Singapore, Tokyo, and Zurich, ensuring sub-10ms latency for real-time model predictions.</p>
+                    </div>
+                </div>
+                <div class="ai-faq-card reveal">
+                    <div class="ai-faq-header">
+                        <h3 class="ai-faq-title">What is the "TechSolve Standard" of compliance?</h3>
+                        <div class="ai-faq-icon">↓</div>
+                    </div>
+                    <div class="ai-faq-body">
+                        <p class="ai-faq-text">We integrate stringent algorithmic bias testing with proprietary data privacy filters, providing institutional-grade AI safety while maintaining complete user data anonymity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Board of Directors Section -->
+    <!-- <section class="section-padding">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h4 style="color: var(--secondary); margin-bottom: 15px; letter-spacing: 2px;">LEADERSHIP</h4>
+                <h2>Board of Directors</h2>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px;">
+                <div class="reveal text-center">
+                    <img src="assets/marcus_thorne_it.webp" alt="Director"
+                        style="width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover; border: 4px solid var(--primary);">
+                    <h3 style="margin-bottom: 5px;">Marcus Thorne</h3>
+                    <p style="color: var(--primary); font-weight: 700; font-size: 0.9rem;">Executive Chairperson</p>
+                </div>
+                <div class="reveal text-center">
+                    <img src="assets/elena_rodriguez_it.webp" alt="Director"
+                        style="width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover; border: 4px solid var(--secondary);">
+                    <h3 style="margin-bottom: 5px;">Elena Rodriguez</h3>
+                    <p style="color: var(--primary); font-weight: 700; font-size: 0.9rem;">Managing Director</p>
+                </div>
+                <div class="reveal text-center">
+                    <img src="assets/david_chen_it.webp" alt="Director"
+                        style="width: 200px; height: 200px; border-radius: 50%; margin: 0 auto 20px; object-fit: cover; border: 4px solid var(--accent);">
+                    <h3 style="margin-bottom: 5px;">David Chen</h3>
+                    <p style="color: var(--primary); font-weight: 700; font-size: 0.9rem;">Strategy Director</p>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="assets/logo.webp" alt="TechSolve Logo" class="footer-logo">
+                    <p class="footer-description">Your trusted technological partner for over 20 years. Security and
+                        excellence in every global transaction.</p>
+                    <div class="footer-socials">
+                        <a href="404.html" aria-label="Facebook">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.8c4.56-.93 8-4.96 8-9.8z" />
+                            </svg>
+                        </a>
+                        <a href="404.html" aria-label="Twitter">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="404.html" aria-label="LinkedIn">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1-2 2 2 2 0 0 1 2-2z" />
+                            </svg>
+                        </a>
+                        <a href="404.html" aria-label="Instagram">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7 2h10c2.76 0 5 2.24 5 5v10c0 2.76-2.24 5-5 5H7c-2.76 0-5-2.24-5-5V7c0-2.76 2.24-5 5-5zm0 2c-1.66 0-3 1.34-3 3v10c0 1.66 1.34 3 3 3h10c1.66 0 3-1.34 3-3V7c0-1.66-1.34-3-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.75-1a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="service.html">Services</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="404.html">About Us</a></li>
+                        <li><a href="404.html">Our Team</a></li>
+                        <li><a href="404.html">Blog News</a></li>
+                        <li><a href="404.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="404.html">Contact Us</a></li>
+                        <li><a href="404.html">FAQ Center</a></li>
+                        <li><a href="404.html">Security</a></li>
+                        <li><a href="404.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive our latest technological insights and elite tech partner updates.</p>
+                    <form action="404.html">
+                        <input type="email" placeholder="Your work email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2026 Stackly Elite AI Services. All rights reserved.</p>
+                    <div class="footer-policy-links">
+                        <a href="404.html">Terms of Service</a>
+                        <a href="404.html">Privacy Policy</a>
+                        <a href="404.html">Cookie Settings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

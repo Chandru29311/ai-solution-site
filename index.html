@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | AI Solution</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Preloader -->
+    <div class="stackly-loader"><div class="stackly-network"><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div></div><div class="stackly-text">STACKLY</div></div>
+
+    <!-- Header Section -->
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img
+            src="assets/logo.webp"
+            class="logo-icon"
+            style="height: 40px; vertical-align: middle"
+          />
+        </a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+        <div class="header-btns">
+          <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+        <button id="navToggle" class="nav-toggle">☰</button>
+      </div>
+    </header>
+
+    <!-- AI-Themed Hero Section -->
+    <style>
+      .ai-hero-section {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        overflow: hidden;
+        background: #09090b;
+        padding: 140px 20px 60px;
+        box-sizing: border-box;
+      }
+      .ai-hero-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: url('assets/global_ai_network.webp') center/cover no-repeat;
+        opacity: 0.25;
+        mix-blend-mode: screen;
+        z-index: 0;
+        animation: ai-pulse-bg 8s infinite alternate;
+      }
+      .ai-glow-core {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80vw; height: 80vw;
+        max-width: 800px; max-height: 800px;
+        background: radial-gradient(circle, rgba(255,107,0,0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        z-index: 1;
+        animation: ai-breathe 4s infinite ease-in-out;
+      }
+      .ai-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1000px;
+        width: 100%;
+        margin: auto;
+      }
+      .ai-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,107,0,0.1);
+        border: 1px solid rgba(255,107,0,0.3);
+        padding: 8px 16px;
+        border-radius: 30px;
+        color: #ff8c33;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        animation: float 3s infinite ease-in-out;
+      }
+      .ai-hero-title {
+        font-size: clamp(2.5rem, 8vw, 5.5rem);
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 25px;
+        letter-spacing: -1px;
+      }
+      .ai-hero-title span {
+        background: linear-gradient(90deg, #fff, #ff6b00, #ff8c33, #fff);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine 4s linear infinite;
+      }
+      .ai-hero-desc {
+        font-size: clamp(1rem, 3vw, 1.3rem);
+        color: rgba(255,255,255,0.7);
+        max-width: 700px;
+        margin: 0 auto 40px;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+      .ai-btn-group {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .ai-btn-primary {
+        background: linear-gradient(135deg, #ff6b00 0%, #cc5500 100%);
+        color: #fff;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        text-decoration: none;
+        box-shadow: 0 10px 30px rgba(255,107,0,0.3);
+        transition: all 0.3s ease;
+      }
+      .ai-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(255,107,0,0.5);
+        color: #fff;
+      }
+      .ai-btn-secondary {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #fff;
+        padding: 18px 40px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .ai-btn-secondary:hover {
+        background: rgba(255,255,255,0.1);
+        border-color: rgba(255,255,255,0.4);
+        color: #fff;
+      }
+      
+      @keyframes ai-pulse-bg {
+        0% { opacity: 0.15; transform: scale(1); }
+        100% { opacity: 0.35; transform: scale(1.05); }
+      }
+      @keyframes ai-breathe {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+        50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes shine {
+        to { background-position: 200% center; }
+      }
+      @media (max-width: 480px) {
+        .ai-btn-primary, .ai-btn-secondary {
+          width: 100%;
+          padding: 14px 20px;
+          box-sizing: border-box;
+        }
+      }
+    </style>
+
+    <section class="ai-hero-section">
+      <div class="ai-hero-bg"></div>
+      <div class="ai-glow-core"></div>
+      
+      <div class="container text-center ai-hero-content">
+        <div class="ai-badge" data-aos="fade-down">
+          <i data-lucide="cpu" style="width: 16px; height: 16px;"></i> NEURAL NETWORK INITIALIZED
+        </div>
+        
+        <h1 class="ai-hero-title" data-aos="zoom-in" data-aos-delay="100">
+          Future-Ready <br />
+          <span>Elite AI Services</span>
+        </h1>
+        
+        <p class="ai-hero-desc" data-aos="fade-up" data-aos-delay="200">
+          Experience the next evolution of artificial intelligence. Secure, autonomous, and globally integrated neural computing architectures at your fingertips.
+        </p>
+        
+        <div class="ai-btn-group" data-aos="fade-up" data-aos-delay="400">
+          <a href="login.html" class="ai-btn-primary">Client Portal</a>
+          <a href="service.html" class="ai-btn-secondary">Explore Solutions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section
+      class="stats-section section-padding"
+      style="background-color: var(--light-bg)"
+    >
+      <div class="container">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+          "
+        >
+          <div class="reveal">
+            <h2
+              class="counter"
+              data-target="50000"
+              style="
+                color: var(--primary);
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+              "
+            >
+              0
+            </h2>
+            <p style="font-weight: 600">Active Clients</p>
+          </div>
+          <div class="reveal">
+            <h2
+              class="counter"
+              data-target="150"
+              style="
+                color: var(--primary);
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+              "
+            >
+              0
+            </h2>
+            <p style="font-weight: 600">Tech Partners</p>
+          </div>
+          <div class="reveal">
+            <h2
+              class="counter"
+              data-target="20"
+              style="
+                color: var(--primary);
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+              "
+            >
+              0
+            </h2>
+            <p style="font-weight: 600">Years of Experience</p>
+          </div>
+          <div class="reveal">
+            <h2
+              class="counter"
+              data-target="99"
+              style="
+                color: var(--primary);
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+              "
+            >
+              0
+            </h2>
+            <p style="font-weight: 600">Uptime Percentage (%)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How AI Works Section -->
+    <section class="how-AI-works section-padding" style="position: relative; overflow: hidden; background-color: var(--bg-light, #fafbfc);">
+      <style>
+        .ai-step-card {
+          padding: 50px 30px;
+          background: var(--white, #ffffff);
+          border-radius: 24px;
+          border: 1px solid rgba(0,0,0,0.03);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+          transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+          position: relative;
+          z-index: 1;
+          height: 100%;
+        }
+        .ai-step-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          border-radius: 24px;
+          background: linear-gradient(135deg, rgba(255,107,0,0.05) 0%, rgba(255,255,255,0) 100%);
+          opacity: 0;
+          transition: opacity 0.4s ease;
+          z-index: -1;
+        }
+        .ai-step-card:hover {
+          transform: translateY(-15px);
+          box-shadow: 0 20px 40px rgba(255,107,0,0.12);
+          border-color: rgba(255,107,0,0.2);
+        }
+        .ai-step-card:hover::before {
+          opacity: 1;
+        }
+        .ai-icon-wrap {
+          width: 90px;
+          height: 90px;
+          border-radius: 50%;
+          background: var(--white, #ffffff);
+          box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 30px;
+          transition: all 0.4s ease;
+          position: relative;
+        }
+        .ai-step-card:hover .ai-icon-wrap {
+          transform: scale(1.1) rotate(5deg);
+          box-shadow: 0 15px 35px rgba(255,107,0,0.2);
+        }
+        .ai-step-number {
+          position: absolute;
+          top: -5px;
+          right: -5px;
+          width: 32px;
+          height: 32px;
+          background: var(--primary-gradient, linear-gradient(135deg, #ff6b00, #ff8c33));
+          color: white;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          font-size: 14px;
+          box-shadow: 0 4px 10px rgba(255,107,0,0.3);
+        }
+        .ai-step-title {
+          font-size: 1.5rem;
+          margin-bottom: 15px;
+          transition: color 0.3s ease;
+        }
+        .ai-step-card:hover .ai-step-title {
+          color: var(--secondary, #ff6b00);
+        }
+        .ai-icon-wrap i {
+          font-size: 36px;
+          background: var(--primary-gradient, linear-gradient(135deg, #ff6b00, #ff8c33));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          transition: all 0.4s ease;
+        }
+        .ai-step-card:hover .ai-icon-wrap i {
+          transform: scale(1.15);
+        }
+      </style>
+      <div class="container text-center">
+        <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">EASY STEPS</h4>
+        <h2 style="margin-bottom: 60px; font-size: 2.5rem; font-weight: 800;">How AI Works</h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 300px), 1fr)
+            );
+            gap: 40px;
+          "
+        >
+          <div class="reveal ai-step-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="ai-icon-wrap">
+              <span class="ai-step-number">1</span>
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="ai-step-title">Data Integration</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              Securely connect your diverse data sources and existing infrastructure to our robust AI platform.
+            </p>
+          </div>
+          <div class="reveal ai-step-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="ai-icon-wrap">
+              <span class="ai-step-number">2</span>
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h3 class="ai-step-title">Model Processing</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              Our advanced neural networks process your inputs in real-time, extracting meaningful patterns and insights.
+            </p>
+          </div>
+          <div class="reveal ai-step-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="ai-icon-wrap">
+              <span class="ai-step-number">3</span>
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3 class="ai-step-title">Smart Automation</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              Deploy intelligent workflows that automate complex tasks and provide predictive analytics instantly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Precision Security Engine Section -->
+    <section class="precision-security-section section-padding" style="background: var(--dark, #0a0a0a); color: var(--white, #ffffff); position: relative; overflow: hidden;">
+      <style>
+        .ai-security-card {
+          padding: 25px;
+          background: rgba(255, 255, 255, 0.03);
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          backdrop-filter: blur(10px);
+          transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+          position: relative;
+          overflow: hidden;
+          z-index: 1;
+        }
+        .ai-security-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background: linear-gradient(135deg, rgba(255,107,0,0.15) 0%, rgba(255,255,255,0) 100%);
+          opacity: 0;
+          transition: opacity 0.4s ease;
+          z-index: -1;
+        }
+        .ai-security-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 15px 35px rgba(255,107,0,0.15);
+          border-color: rgba(255,107,0,0.3);
+          background: rgba(255, 255, 255, 0.06);
+        }
+        .ai-security-card:hover::before {
+          opacity: 1;
+        }
+        .ai-security-title {
+          color: var(--primary, #ff6b00);
+          font-size: 1.4rem;
+          margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          transition: color 0.3s ease;
+        }
+        .ai-security-card:hover .ai-security-title {
+          color: #ff8c33;
+        }
+        .ai-security-img-container {
+          position: relative;
+          padding: 20px;
+          background: rgba(255, 255, 255, 0.02);
+          border-radius: 30px;
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+          transition: all 0.5s ease;
+        }
+        .ai-security-img-container::after {
+          content: '';
+          position: absolute;
+          top: -2px; left: -2px; right: -2px; bottom: -2px;
+          background: linear-gradient(45deg, #ff6b00, transparent, #ff8c33);
+          z-index: -1;
+          border-radius: 32px;
+          opacity: 0.3;
+          animation: borderGlow 6s linear infinite;
+        }
+        .ai-security-img-container:hover {
+          transform: scale(1.02) translateY(-10px);
+          box-shadow: 0 40px 80px rgba(255,107,0,0.2);
+        }
+        @keyframes borderGlow {
+          0% { filter: hue-rotate(0deg); }
+          50% { filter: hue-rotate(30deg); }
+          100% { filter: hue-rotate(0deg); }
+        }
+      </style>
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr)); gap: 60px; align-items: center;">
+          <div class="reveal">
+            <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">
+              CORE SECURITY
+            </h4>
+            <h2 style="margin-bottom: 30px; color: #fff; font-size: 2.8rem; font-weight: 800; line-height: 1.2;">
+              Precision Security Engine
+            </h2>
+            <p style="font-size: 1.15rem; opacity: 0.75; margin-bottom: 40px; line-height: 1.7;">
+              Our proprietary security architecture utilizes quantum-resistant encryption and behavioral AI to preemptively identify and neutralize threats before they reach your accounts.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 25px;">
+              <div class="ai-security-card">
+                <h3 class="ai-security-title">
+                  <i class="fa-solid fa-shield-halved"></i> Quantum Guard
+                </h3>
+                <p style="font-size: 0.95rem; opacity: 0.7; line-height: 1.6; margin: 0;">
+                  Next-generation encryption for cross-border data transfers and flawless AI integrations.
+                </p>
+              </div>
+              <div class="ai-security-card">
+                <h3 class="ai-security-title">
+                  <i class="fa-solid fa-brain"></i> Neural Shield
+                </h3>
+                <p style="font-size: 0.95rem; opacity: 0.7; line-height: 1.6; margin: 0;">
+                  Real-time behavioral analysis to detect unauthorized access patterns proactively.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="reveal">
+            <div class="ai-security-img-container">
+              <img src="assets/ai_security_engine.webp" alt="AI Security Engine" style="width: 100%; border-radius: 20px; display: block; object-fit: cover;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Portfolio Section -->
+    <section class="investment-tiers section-padding" style="position: relative; background: #ffffff;">
+      <style>
+        .ai-tier-card {
+          padding: 50px 40px;
+          background: #ffffff;
+          border-radius: 20px;
+          border: 1px solid rgba(0,0,0,0.04);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+          transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+          position: relative;
+          z-index: 1;
+          overflow: hidden;
+          height: 100%;
+        }
+        .ai-tier-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; right: 0; bottom: 0;
+          background: linear-gradient(135deg, rgba(255,107,0,0.03) 0%, rgba(255,255,255,0) 100%);
+          opacity: 0;
+          transition: opacity 0.4s ease;
+          z-index: -1;
+        }
+        .ai-tier-card:hover {
+          transform: translateY(-12px);
+          box-shadow: 0 25px 50px rgba(255,107,0,0.08);
+          border-color: rgba(255,107,0,0.15);
+        }
+        .ai-tier-card:hover::before {
+          opacity: 1;
+        }
+        .ai-tier-icon {
+          width: 80px;
+          height: 80px;
+          border-radius: 20px;
+          background: rgba(255,107,0,0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 30px;
+          transition: all 0.4s ease;
+        }
+        .ai-tier-icon i {
+          font-size: 36px;
+          background: var(--primary-gradient, linear-gradient(135deg, #ff6b00, #ff8c33));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          transition: all 0.4s ease;
+        }
+        .ai-tier-card:hover .ai-tier-icon {
+          background: var(--primary-gradient, linear-gradient(135deg, #ff6b00, #ff8c33));
+          transform: rotate(5deg) scale(1.05);
+          border-radius: 50%;
+        }
+        .ai-tier-card:hover .ai-tier-icon i {
+          background: #ffffff;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .ai-tier-title {
+          font-size: 1.5rem;
+          margin-bottom: 15px;
+          transition: color 0.3s ease;
+        }
+        .ai-tier-card:hover .ai-tier-title {
+          color: var(--primary, #ff6b00);
+        }
+        .ai-tier-link {
+          color: var(--primary, #ff6b00);
+          font-weight: 800;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+          transition: all 0.3s ease;
+        }
+        .ai-tier-link i {
+          transition: all 0.3s ease;
+          background: rgba(255, 107, 0, 0.1);
+          border-radius: 50%;
+          width: 32px;
+          height: 32px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.85rem;
+          color: var(--primary, #ff6b00);
+        }
+        .ai-tier-card:hover .ai-tier-link i {
+          transform: translateX(5px);
+          background: var(--primary, #ff6b00);
+          color: #fff;
+          box-shadow: 0 4px 12px rgba(255, 107, 0, 0.4);
+        }
+      </style>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">
+            ENTERPRISE TIERS
+          </h4>
+          <h2 style="margin-bottom: 20px; font-size: 2.8rem; font-weight: 800;">Enterprise AI Solutions</h2>
+          <p style="max-width: 700px; margin: 20px auto; color: var(--text-muted); font-size: 1.15rem; line-height: 1.7;">
+            Access elite technological instruments previously reserved for major AI services institutions.
+          </p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 30px;">
+          <div class="reveal ai-tier-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="ai-tier-icon">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <h3 class="ai-tier-title">AI Infrastructure</h3>
+            <p style="color: var(--text-muted); margin: 15px 0 25px; line-height: 1.6;">
+              Scalable, high-performance cloud environments optimized for training and deploying large language models with zero latency.
+            </p>
+            <a href="404.html" class="ai-tier-link">Explore Infrastructure <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+          <div class="reveal ai-tier-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="ai-tier-icon">
+              <i class="fa-solid fa-code-branch"></i>
+            </div>
+            <h3 class="ai-tier-title">Intelligent Software</h3>
+            <p style="color: var(--text-muted); margin: 15px 0 25px; line-height: 1.6;">
+              Custom-built AI applications and intelligent agents that seamlessly integrate into your workflow to drive unprecedented automation.
+            </p>
+            <a href="404.html" class="ai-tier-link">Request Access <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+          <div class="reveal ai-tier-card" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <div class="ai-tier-icon">
+              <i class="fa-solid fa-shield-virus"></i>
+            </div>
+            <h3 class="ai-tier-title">AI Security</h3>
+            <p style="color: var(--text-muted); margin: 15px 0 25px; line-height: 1.6;">
+              Advanced neural networks continuously monitoring your data pipelines to guarantee enterprise-level privacy and threat mitigation.
+            </p>
+            <a href="404.html" class="ai-tier-link">View Security <i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Security Focus Section -->
+    <section class="security-section section-padding" style="background-color: #050505; color: #fff; position: relative; overflow: hidden;">
+      <style>
+        .ai-security-fortress-img {
+          border-radius: 20px;
+          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+          transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+          filter: grayscale(20%) contrast(110%);
+          border: 1px solid rgba(255,255,255,0.05);
+        }
+        .ai-security-fortress-img:hover {
+          transform: scale(1.03) translateY(-10px);
+          box-shadow: 0 25px 60px rgba(255,107,0,0.3);
+          filter: grayscale(0%) contrast(120%);
+          border-color: rgba(255,107,0,0.3);
+        }
+        .ai-sec-list {
+          list-style: none;
+          padding: 0;
+          margin-bottom: 40px;
+        }
+        .ai-sec-list li {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          font-size: 1.1rem;
+          opacity: 0.85;
+          margin-bottom: 15px;
+          transition: all 0.3s ease;
+          padding: 10px 15px;
+          border-radius: 10px;
+          background: transparent;
+        }
+        .ai-sec-list li:hover {
+          opacity: 1;
+          transform: translateX(10px);
+          background: rgba(255,107,0,0.1);
+          color: #ff8c33;
+        }
+        .ai-sec-list li i {
+          color: var(--secondary, #ff6b00);
+          font-size: 1.2rem;
+        }
+        .btn-ai-sec {
+          position: relative;
+          overflow: hidden;
+          transition: all 0.4s ease;
+          z-index: 1;
+          border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-ai-sec::before {
+          content: '';
+          position: absolute;
+          top: 0; left: -100%; width: 100%; height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+          transition: all 0.4s ease;
+          z-index: -1;
+        }
+        .btn-ai-sec:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 10px 25px rgba(255,107,0,0.4);
+          background-color: var(--primary, #ff6b00);
+          color: #fff;
+          border-color: transparent;
+        }
+        .btn-ai-sec:hover::before {
+          left: 100%;
+          transition: all 0.6s ease;
+        }
+      </style>
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr)); gap: 60px; align-items: center;">
+          <div class="reveal">
+            <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">
+              AI-DRIVEN SECURITY
+            </h4>
+            <h2 style="margin-bottom: 30px; color: #fff; font-size: 2.8rem; font-weight: 800; line-height: 1.2;">
+              Impenetrable Data Protection by Advanced Neural Networks
+            </h2>
+            <p style="opacity: 0.75; margin-bottom: 30px; font-size: 1.1rem; line-height: 1.7;">
+              At AI Solutions, we leverage predictive AI models alongside quantum-resistant encryption protocols. Our systems continuously learn and adapt to neutralize threats before they ever materialize, ensuring absolute data sovereignty.
+            </p>
+            <ul class="ai-sec-list">
+              <li><i class="fa-solid fa-check-circle"></i> Predictive Threat Neutralization</li>
+              <li><i class="fa-solid fa-check-circle"></i> Autonomous Biometric Authentication</li>
+              <li><i class="fa-solid fa-check-circle"></i> Zero-Trust AI Architecture</li>
+            </ul>
+            <a href="about.html" class="btn btn-secondary btn-ai-sec">
+              Discover Our Security Models
+            </a>
+          </div>
+          <div class="reveal">
+            <div style="position: relative; border-radius: 20px; padding: 5px; background: linear-gradient(135deg, rgba(255,107,0,0.2), transparent, rgba(0,195,255,0.2));">
+              <img src="assets/ai_security_fortress.webp" alt="AI Security Fortress" class="ai-security-fortress-img" style="width: 100%; display: block;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Highlights -->
+    <section class="services-highlight section-padding" style="background: #f8f9fc; position: relative;">
+      <style>
+        .ai-service-card {
+          background: #ffffff;
+          border-radius: 24px;
+          padding: 40px 30px;
+          border: 1px solid rgba(0,0,0,0.05);
+          box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+          transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+          z-index: 1;
+        }
+        .ai-service-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; width: 100%; height: 5px;
+          background: linear-gradient(90deg, #ff6b00, #ff8c33);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.5s ease;
+          z-index: 2;
+        }
+        .ai-service-card:hover {
+          transform: translateY(-15px);
+          box-shadow: 0 20px 40px rgba(255,107,0,0.1);
+        }
+        .ai-service-card:hover::before {
+          transform: scaleX(1);
+        }
+        .ai-srv-icon {
+          width: 80px;
+          height: 80px;
+          background: rgba(255,107,0,0.1);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 25px;
+          position: relative;
+          transition: all 0.5s ease;
+        }
+        .ai-srv-icon::after {
+          content: '';
+          position: absolute;
+          top: -5px; left: -5px; right: -5px; bottom: -5px;
+          border: 2px dashed rgba(255,107,0,0.3);
+          border-radius: 50%;
+          animation: spin 10s linear infinite;
+          opacity: 0;
+          transition: opacity 0.5s ease;
+        }
+        .ai-service-card:hover .ai-srv-icon {
+          background: var(--primary, #ff6b00);
+          transform: scale(1.1);
+        }
+        .ai-service-card:hover .ai-srv-icon::after {
+          opacity: 1;
+        }
+        .ai-srv-icon i {
+          font-size: 32px;
+          color: var(--primary, #ff6b00);
+          transition: all 0.5s ease;
+        }
+        .ai-service-card:hover .ai-srv-icon i {
+          color: #ffffff;
+        }
+        @keyframes spin {
+          100% { transform: rotate(360deg); }
+        }
+        .ai-srv-title {
+          font-size: 1.5rem;
+          font-weight: 800;
+          color: var(--dark, #222);
+          margin-bottom: 15px;
+          transition: color 0.3s ease;
+        }
+        .ai-service-card:hover .ai-srv-title {
+          color: var(--primary, #ff6b00);
+        }
+        .ai-srv-desc {
+          color: #666;
+          line-height: 1.6;
+          font-size: 1.05rem;
+        }
+      </style>
+      <div class="container text-center">
+        <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 15px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">
+          OUR SERVICES
+        </h4>
+        <h2 style="margin-bottom: 60px; font-size: 2.8rem; font-weight: 800; color: var(--dark, #111);">
+          AI Services For Everyone
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px;">
+          
+          <div class="reveal ai-service-card">
+            <div class="ai-srv-icon">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3 class="ai-srv-title">Intelligent Data Lakes</h3>
+            <p class="ai-srv-desc">
+              Harness vast amounts of unstructured data with our high-speed, secure, and infinitely scalable AI data lakes.
+            </p>
+          </div>
+          
+          <div class="reveal ai-service-card">
+            <div class="ai-srv-icon">
+              <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3 class="ai-srv-title">AI Consulting</h3>
+            <p class="ai-srv-desc">
+              Fuel your business growth with expert AI consulting and strategy tailored to your industry's specific challenges.
+            </p>
+          </div>
+          
+          <div class="reveal ai-service-card">
+            <div class="ai-srv-icon">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <h3 class="ai-srv-title">Managed AI</h3>
+            <p class="ai-srv-desc">
+              End-to-end management of your AI infrastructure, ensuring your models run optimally 24/7 with zero downtime.
+            </p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Recent Projects Section -->
+    <section class="section-padding" style="background-color: var(--white); position: relative;">
+      <style>
+        .ai-project-card {
+          position: relative;
+          overflow: hidden;
+          border-radius: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+          transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+          cursor: pointer;
+        }
+        .ai-project-img {
+          width: 100%;
+          height: 300px;
+          object-fit: cover;
+          transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.5s;
+          filter: grayscale(40%) contrast(110%);
+        }
+        .ai-project-card:hover .ai-project-img {
+          transform: scale(1.12);
+          filter: grayscale(0%) contrast(120%);
+        }
+        .ai-project-card:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 20px 40px rgba(255,107,0,0.25);
+        }
+        .ai-project-overlay {
+          position: absolute;
+          bottom: 0; left: 0; right: 0;
+          background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, rgba(5,5,5,0.7) 60%, transparent 100%);
+          padding: 40px 25px 25px;
+          color: #fff;
+          transition: all 0.5s ease;
+          transform: translateY(10px);
+        }
+        .ai-project-card:hover .ai-project-overlay {
+          transform: translateY(0);
+          background: linear-gradient(to top, rgba(5,5,5,1) 0%, rgba(255,107,0,0.6) 80%, transparent 100%);
+        }
+        .ai-project-cat {
+          color: var(--primary, #ff6b00);
+          font-size: 0.85rem;
+          text-transform: uppercase;
+          letter-spacing: 2px;
+          font-weight: 700;
+          margin-bottom: 8px;
+          display: inline-block;
+          transition: color 0.3s ease;
+        }
+        .ai-project-card:hover .ai-project-cat {
+          color: #ffffff;
+        }
+        .ai-project-title {
+          font-size: 1.4rem;
+          margin: 0;
+          font-weight: 800;
+          line-height: 1.3;
+          transition: color 0.3s ease;
+        }
+        .ai-project-card::after {
+          content: '\f061';
+          font-family: 'Font Awesome 6 Free';
+          font-weight: 900;
+          position: absolute;
+          top: 20px; right: 20px;
+          background: var(--primary, #ff6b00);
+          color: #fff;
+          width: 45px; height: 45px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+          opacity: 0;
+          transform: scale(0) rotate(-45deg);
+          transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .ai-project-card:hover::after {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      </style>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 50px">
+          <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px;">OUR PORTFOLIO</h4>
+          <h2 style="margin-bottom: 20px; font-size: 2.8rem; font-weight: 800;">Recent AI Projects</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+          
+          <!-- Project 1 -->
+          <div class="reveal ai-project-card">
+              <img src="assets/ai_project_1.webp" alt="Predictive Market Analysis" class="ai-project-img">
+              <div class="ai-project-overlay">
+                  <span class="ai-project-cat">Machine Learning</span>
+                  <h3 class="ai-project-title">Predictive Market Analysis AI</h3>
+              </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="reveal ai-project-card">
+              <img src="assets/ai_project_2.webp" alt="Computer Vision System" class="ai-project-img">
+              <div class="ai-project-overlay">
+                  <span class="ai-project-cat">Computer Vision</span>
+                  <h3 class="ai-project-title">Real-time Defect Detection</h3>
+              </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="reveal ai-project-card">
+              <img src="assets/ai_project_3.webp" alt="Generative AI Assistant" class="ai-project-img">
+              <div class="ai-project-overlay">
+                  <span class="ai-project-cat">NLP & Chatbots</span>
+                  <h3 class="ai-project-title">Enterprise Gen-AI Assistant</h3>
+              </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section
+      class="testimonials-section section-padding"
+      style="background-color: var(--light-bg)"
+    >
+      <div class="container text-center">
+        <h4 style="color: var(--secondary); margin-bottom: 10px">
+          TESTIMONIALS
+        </h4>
+        <h2 style="margin-bottom: 50px">
+          What Our Clients Say
+        </h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 300px), 1fr)
+            );
+            gap: 30px;
+          "
+        >
+          <div
+            class="reveal"
+            style="
+              padding: 30px;
+              background: #fff;
+              border-radius: 15px;
+              box-shadow: var(--shadow-sm);
+            "
+          >
+            <p
+              style="
+                font-style: italic;
+                color: var(--text-muted);
+                margin-bottom: 20px;
+              "
+            >
+              "TechSolve has completely transformed how I manage my business
+              technologys. The AI insights are a game-changer!"
+            </p>
+            <h4 style="color: var(--primary)">Sarah Jenkins</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted)">
+              Entrepreneur
+            </p>
+          </div>
+          <div
+            class="reveal"
+            style="
+              padding: 30px;
+              background: #fff;
+              border-radius: 15px;
+              box-shadow: var(--shadow-sm);
+            "
+          >
+            <p
+              style="
+                font-style: italic;
+                color: var(--text-muted);
+                margin-bottom: 20px;
+              "
+            >
+              "The best digital AI services experience I've ever had. Fast, secure,
+              and incredibly intuitive."
+            </p>
+            <h4 style="color: var(--primary)">James Wilson</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted)">
+              Tech Consultant
+            </p>
+          </div>
+          <div
+            class="reveal"
+            style="
+              padding: 30px;
+              background: #fff;
+              border-radius: 15px;
+              box-shadow: var(--shadow-sm);
+            "
+          >
+            <p
+              style="
+                font-style: italic;
+                color: var(--text-muted);
+                margin-bottom: 20px;
+              "
+            >
+              "I love the transparency and the high uptime on my servers. Finally, a tech partner that works for me."
+            </p>
+            <h4 style="color: var(--primary)">Elena Rodriguez</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted)">
+              Freelance Designer
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding" style="background: var(--light-bg); position: relative; overflow: hidden;">
+      <style>
+        .ai-faq-container {
+          max-width: 850px;
+          margin: 0 auto;
+        }
+        .ai-faq-item {
+          background: #ffffff;
+          border-radius: 16px;
+          margin-bottom: 20px;
+          padding: 0;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+          border: 1px solid rgba(0,0,0,0.04);
+          transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+          overflow: hidden;
+        }
+        .ai-faq-item:hover {
+          box-shadow: 0 15px 35px rgba(255,107,0,0.1);
+          border-color: rgba(255,107,0,0.3);
+          transform: translateY(-3px);
+        }
+        .ai-faq-header {
+          padding: 25px 30px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          cursor: pointer;
+          position: relative;
+          z-index: 2;
+          background: #ffffff;
+        }
+        .ai-faq-title {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: var(--dark, #222);
+          margin: 0;
+          transition: color 0.3s ease;
+        }
+        .ai-faq-item:hover .ai-faq-title {
+          color: var(--primary, #ff6b00);
+        }
+        .ai-faq-icon {
+          width: 30px;
+          height: 30px;
+          background: rgba(255,107,0,0.1);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--primary, #ff6b00);
+          transition: all 0.4s ease;
+        }
+        .ai-faq-icon i {
+          transition: transform 0.4s ease;
+        }
+        .ai-faq-item:hover .ai-faq-icon {
+          background: var(--primary, #ff6b00);
+          color: #ffffff;
+        }
+        .ai-faq-item:hover .ai-faq-icon i {
+          transform: rotate(180deg);
+        }
+        .ai-faq-body {
+          max-height: 0;
+          opacity: 0;
+          transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+          padding: 0 30px;
+          background: #fafafa;
+        }
+        .ai-faq-item:hover .ai-faq-body {
+          max-height: 200px;
+          opacity: 1;
+          padding: 0 30px 25px 30px;
+        }
+        .ai-faq-text {
+          color: var(--text-muted, #666);
+          line-height: 1.7;
+          margin: 0;
+          padding-top: 15px;
+          border-top: 1px dashed rgba(0,0,0,0.1);
+        }
+      </style>
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700;">
+            KNOWLEDGE BASE
+          </h4>
+          <h2 style="margin-bottom: 20px; font-size: 2.8rem; font-weight: 800;">Enterprise AI FAQ</h2>
+        </div>
+        
+        <div class="ai-faq-container">
+          
+          <div class="reveal ai-faq-item">
+            <div class="ai-faq-header">
+              <h3 class="ai-faq-title">How secure is the AI infrastructure and training data?</h3>
+              <div class="ai-faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="ai-faq-body">
+              <p class="ai-faq-text">
+                We utilize isolated, air-gapped neural network environments. Your proprietary training data never leaves your enterprise network and is protected by quantum-resistant encryption protocols at every node.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal ai-faq-item" style="transition-delay: 0.1s;">
+            <div class="ai-faq-header">
+              <h3 class="ai-faq-title">Can our AI models run locally during internet outages?</h3>
+              <div class="ai-faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="ai-faq-body">
+              <p class="ai-faq-text">
+                Yes. Our edge-computing AI deployment strategy ensures that your critical machine learning models maintain 100% operational capability locally, regardless of external network volatility or downtime.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal ai-faq-item" style="transition-delay: 0.2s;">
+            <div class="ai-faq-header">
+              <h3 class="ai-faq-title">What is the data processing limit for Enterprise AI accounts?</h3>
+              <div class="ai-faq-icon"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+            <div class="ai-faq-body">
+              <p class="ai-faq-text">
+                Enterprise Tier accounts feature unlimited high-speed data ingestion pipelines, capable of processing multi-petabyte datasets in real-time for continuous model fine-tuning and inference.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Reach Section -->
+    <section class="global-reach section-padding" style="background-color: var(--white); overflow: hidden;">
+      <style>
+        .ai-global-img-wrapper {
+          border-radius: 20px;
+          overflow: hidden;
+          box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+          position: relative;
+          transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .ai-global-img-wrapper::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          box-shadow: inset 0 0 0 2px rgba(255,107,0,0);
+          border-radius: 20px;
+          transition: all 0.6s ease;
+          pointer-events: none;
+        }
+        .ai-global-img-wrapper:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 25px 50px rgba(255,107,0,0.15);
+        }
+        .ai-global-img-wrapper:hover::after {
+          box-shadow: inset 0 0 0 4px rgba(255,107,0,0.5);
+        }
+        .ai-global-img {
+          width: 100%;
+          display: block;
+          transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .ai-global-img-wrapper:hover .ai-global-img {
+          transform: scale(1.08);
+        }
+        .ai-feature-list {
+          list-style: none;
+          padding: 0;
+          margin-bottom: 40px;
+        }
+        .ai-feature-list li {
+          font-size: 1.1rem;
+          color: var(--text-muted);
+          margin-bottom: 15px;
+          display: flex;
+          align-items: center;
+          transition: all 0.3s ease;
+        }
+        .ai-feature-list li i {
+          color: var(--primary, #ff6b00);
+          margin-right: 15px;
+          font-size: 1.2rem;
+          transition: transform 0.3s ease;
+        }
+        .ai-feature-list li:hover {
+          color: var(--dark, #222);
+          transform: translateX(10px);
+        }
+        .ai-feature-list li:hover i {
+          transform: scale(1.2);
+        }
+        .ai-global-btn {
+          display: inline-block;
+          padding: 15px 35px;
+          background: linear-gradient(90deg, #ff6b00, #ff8c33);
+          color: #fff;
+          font-weight: 700;
+          border-radius: 30px;
+          text-decoration: none;
+          transition: all 0.4s ease;
+          box-shadow: 0 10px 20px rgba(255,107,0,0.3);
+          position: relative;
+          overflow: hidden;
+          z-index: 1;
+        }
+        .ai-global-btn::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 0; width: 0%; height: 100%;
+          background: #e66000;
+          transition: width 0.4s ease;
+          z-index: -1;
+          border-radius: 30px;
+        }
+        .ai-global-btn:hover {
+          color: #fff;
+          box-shadow: 0 15px 25px rgba(255,107,0,0.4);
+          transform: translateY(-3px);
+        }
+        .ai-global-btn:hover::before {
+          width: 100%;
+        }
+      </style>
+      <div class="container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr)); gap: 60px; align-items: center;">
+          <div class="reveal">
+            <div class="ai-global-img-wrapper">
+              <img src="assets/global_ai_network.webp" alt="Global AI Network" class="ai-global-img" />
+            </div>
+          </div>
+          <div class="reveal">
+            <h4 style="color: var(--secondary, #ff6b00); margin-bottom: 10px; font-weight: 700; letter-spacing: 2px;">
+              GLOBAL REACH
+            </h4>
+            <h2 style="font-size: 2.8rem; font-weight: 800; margin-bottom: 25px; color: var(--dark, #111);">
+              AI Services Without Borders
+            </h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; line-height: 1.7;">
+              Our globally distributed AI nodes provide lightning-fast inference and data processing regardless of your location. We deploy decentralized machine learning clusters across 50+ regions to bridge the gap between complex AI and enterprise integration.
+            </p>
+            <ul class="ai-feature-list">
+              <li><i class="fa-solid fa-network-wired"></i> Global Edge Inference Nodes</li>
+              <li><i class="fa-solid fa-bolt"></i> Sub-10ms Processing Latency</li>
+              <li><i class="fa-solid fa-shield-halved"></i> Decentralized Data Sovereignty</li>
+            </ul>
+            <a href="about.html" class="ai-global-btn">Explore Network Infrastructure</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <img src="assets/logo.webp" alt="TechSolve Logo" class="footer-logo" />
+            <p class="footer-description">
+              Your trusted technological partner for over 20 years. Security and
+              excellence in every global transaction.
+            </p>
+            <div class="footer-socials">
+              <a href="404.html" aria-label="Facebook">
+                <svg
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.8c4.56-.93 8-4.96 8-9.8z"
+                  />
+                </svg>
+              </a>
+              <a href="404.html" aria-label="Twitter">
+                <svg
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"
+                  />
+                </svg>
+              </a>
+              <a href="404.html" aria-label="LinkedIn">
+                <svg
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1-2 2 2 2 0 0 1 2-2z"
+                  />
+                </svg>
+              </a>
+              <a href="404.html" aria-label="Instagram">
+                <svg
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 2h10c2.76 0 5 2.24 5 5v10c0 2.76-2.24 5-5 5H7c-2.76 0-5-2.24-5-5V7c0-2.76 2.24-5 5-5zm0 2c-1.66 0-3 1.34-3 3v10c0 1.66 1.34 3 3 3h10c1.66 0 3-1.34 3-3V7c0-1.66-1.34-3-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.75-1a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="service.html">Services</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="404.html">About Us</a></li>
+              <li><a href="404.html">Our Team</a></li>
+              <li><a href="404.html">Blog News</a></li>
+              <li><a href="404.html">Careers</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="404.html">Contact Us</a></li>
+              <li><a href="404.html">FAQ Center</a></li>
+              <li><a href="404.html">Security</a></li>
+              <li><a href="404.html">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>
+              Subscribe to receive our latest technological insights and elite tech partner
+              updates.
+            </p>
+            <form action="404.html">
+              <input type="email" placeholder="Your work email" required />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-grid">
+            <p>&copy; 2026 Stackly Elite AI Services. All rights reserved.</p>
+            <div class="footer-policy-links">
+              <a href="404.html">Terms of Service</a>
+              <a href="404.html">Privacy Policy</a>
+              <a href="404.html">Cookie Settings</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | AI Solution</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="stackly-loader"><div class="stackly-network"><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div><div class="stackly-network-circle"></div></div><div class="stackly-text">STACKLY</div></div>
+
+    <header class="sticky">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.webp" class="logo-icon" style="height: 40px; vertical-align: middle;">
+
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+            <div class="header-btns">
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+            <button id="navToggle" class="nav-toggle">☰</button>
+        </div>
+    </header>
+
+    <section class="section-padding" style="margin-top: 80px; background-color: var(--light-bg); text-align: center;">
+        <div class="container">
+            <h1 class="reveal" style="font-size: clamp(2rem, 8vw, 3.5rem);">technological Insights</h1>
+            <p class="reveal"
+                style="font-size: 1.25rem; opacity: 0.9; max-width: 800px; margin: 25px auto; font-weight: 300;">Stay
+                updated with the latest trends in AI services, investment, and personal technology.</p>
+        </div>
+    </section>
+    
+    <!-- Featured Post -->
+    <section class="section-padding" style="padding-top: 0;">
+        <div class="container">
+            <div class="reveal featured-post">
+                <img src="assets/blog_quantum.webp" alt="Featured Article" class="featured-post-img">
+                <div class="featured-post-content">
+                    <span class="featured-tag">FEATURED CASE STUDY</span>
+                    <h2 class="featured-title">Quantum Computing: The Next Frontier in technological Encryption</h2>
+                    <p class="featured-text">How we are preparing our infrastructure for the post-quantum era to ensure your assets remain unhackable for the next century.</p>
+                    <div class="featured-meta">
+                        <a href="404.html" class="btn btn-secondary">Read Case Study</a>
+                        <span class="read-time">12 min read • By Dr. Sarah Chen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px;">
+                <!-- Blog Main -->
+                <div>
+                    <!-- Article 1 -->
+                    <div class="reveal" style="margin-bottom: 50px;">
+                        <img src="assets/blog_retirement.webp" alt="technology News"
+                            style="border-radius: 20px; width: 100%; height: 400px; object-fit: cover; margin-bottom: 25px;">
+                        <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                            <span style="color: var(--primary); font-weight: 700;">MARCH 25, 2026 | INVESTMENTS</span>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">• 10 min read • By Elena Rodriguez</span>
+                        </div>
+                        <h2 style="margin: 15px 0;">5 Smart Strategies for Your 2026 Retirement Plan
+                        </h2>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">Retirement planning is evolving. Learn
+                            how to navigate the current technological landscape with zero-risk investment options and
+                            diversification techniques. We explore the impact of global economic shifts on long-term
+                            savings.</p>
+                        <a href="404.html" style="color: var(--primary); font-weight: 700;">READ MORE →</a>
+                    </div>
+                    <!-- Article 2 -->
+                    <div class="reveal" style="margin-bottom: 50px;">
+                        <img src="assets/blog_security.webp" alt="Digital AI Services"
+                            style="border-radius: 20px; width: 100%; height: 400px; object-fit: cover; margin-bottom: 25px;">
+                        <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                            <span style="color: var(--primary); font-weight: 700;">MARCH 20, 2026 | SECURITY</span>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">• 6 min read • By Marcus Thorne</span>
+                        </div>
+                        <h2 style="margin: 15px 0;">The Future of Digital AI Services Security</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">Biometric authentication and
+                            blockchain integration are changing how we secure your technological data. Discover what's next
+                            for TechSolve and how we stay ahead of emerging cyber threats.</p>
+                        <a href="404.html" style="color: var(--primary); font-weight: 700;">READ MORE →</a>
+                    </div>
+                    <!-- Article 3 -->
+                    <div class="reveal" style="margin-bottom: 50px;">
+                        <img src="assets/blog_market.webp" alt="Stocks"
+                            style="border-radius: 20px; width: 100%; height: 400px; object-fit: cover; margin-bottom: 25px;">
+                        <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                            <span style="color: var(--primary); font-weight: 700;">MARCH 15, 2026 | MARKETS</span>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">• 5 min read • By David Chen</span>
+                        </div>
+                        <h2 style="margin: 15px 0;">Market Volatility: How to Stay Calm</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">Understanding market cycles is key to
+                            long-term investment success. Our experts break down the current trends and provide
+                            actionable advice for maintaining a balanced portfolio.</p>
+                        <a href="404.html" style="color: var(--primary); font-weight: 700;">READ MORE →</a>
+                    </div>
+
+                    <!-- Article 4 (NEW) -->
+                    <div class="reveal" style="margin-bottom: 50px;">
+                        <img src="assets/blog_crypto.webp" alt="Crypto Trends"
+                            style="border-radius: 20px; width: 100%; height: 400px; object-fit: cover; margin-bottom: 25px;">
+                        <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                            <span style="color: var(--primary); font-weight: 700;">MARCH 10, 2026 | digital infrastructure</span>
+                            <span style="color: var(--text-muted); font-size: 0.85rem;">• 8 min read</span>
+                        </div>
+                        <h2 style="margin: 15px 0;">Institutional Crypto Adoption in 2026</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">The bridge between traditional technology and decentralized protocols is becoming a highway. We analyze how top-tier tech partners are now incorporating digital custody as a standard service for high-net-worth individuals.</p>
+                        <a href="404.html" style="color: var(--primary); font-weight: 700;">READ MORE →</a>
+                    </div>
+                </div>
+
+                <!-- Blog Sidebar -->
+                <aside>
+                    <div class="reveal"
+                        style="padding: 30px; background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; margin-bottom: 30px; transition: var(--transition); box-shadow: var(--shadow-sm);">
+                        <h3 style="margin-bottom: 20px; font-size: 1.3rem; color: var(--dark);">Search Articles</h3>
+                        <form action="404.html" style="display: flex; position: relative; background: var(--light-bg); border-radius: 15px; padding: 5px; border: 1px solid var(--border);">
+                            <input type="text" placeholder="Search blog..." required
+                                style="padding: 12px 15px; border: none; background: transparent; width: 100%; font-size: 0.95rem; outline: none; color: var(--text-main);">
+                            <button type="submit"
+                                style="background: var(--primary-gradient); color: #fff; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);">
+                                <span style="font-size: 1.1rem; font-weight: 700;">GO</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Trending Now -->
+                    <div class="reveal"
+                        style="padding: 30px; background-color: var(--light-bg); border-radius: 15px; margin-bottom: 30px; border-top: 4px solid var(--secondary);">
+                        <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 1.5rem;"></span> Trending Now
+                        </h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px;">
+                                <a href="404.html" style="text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem;">Why central tech partners are pivoting to private ledgers...</a>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">2.4k views today</p>
+                            </li>
+                            <li style="margin-bottom: 15px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px;">
+                                <a href="404.html" style="text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem;">The top 5 business loan mistakes to avoid in 2026</a>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">1.8k views today</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="reveal" style="padding: 30px; background-color: var(--light-bg); border-radius: 15px;">
+                        <h3 style="margin-bottom: 20px;">Categories</h3>
+                        <ul style="color: var(--text-muted);">
+                            <li style="margin-bottom: 10px; display: flex; justify-content: space-between;">
+                                <span>Investment</span> <span>(12)</span></li>
+                            <li style="margin-bottom: 10px; display: flex; justify-content: space-between;">
+                                <span>consultations</span> <span>(5)</span></li>
+                            <li style="margin-bottom: 10px; display: flex; justify-content: space-between;">
+                                <span>Security</span> <span>(8)</span></li>
+                            <li style="margin-bottom: 10px; display: flex; justify-content: space-between;">
+                                <span>AI Services Tips</span> <span>(20)</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter Subscription -->
+                    <div class="reveal"
+                        style="padding: 40px 30px; background: var(--primary-gradient); color: #fff; border-radius: 25px; margin-top: 40px; position: relative; overflow: hidden; box-shadow: var(--shadow-lg);">
+                        <div style="position: absolute; top: -20px; right: -20px; opacity: 0.1;">
+                            <svg width="120" height="120" fill="white" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                        </div>
+                        <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.5rem;">Join the Insider Digest</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 25px; opacity: 0.9; line-height: 1.5;">Get exclusive technological insights and elite updates delivered weekly.</p>
+                        <form action="404.html">
+                            <input type="email" placeholder="Email Address" required
+                                style="width: 100%; padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; margin-bottom: 15px; backdrop-filter: blur(5px); font-size: 0.95rem; transition: var(--transition);">
+                            <button type="submit" style="width: 100%; background: var(--white); color: var(--primary); border: none; padding: 15px 20px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: var(--transition);">Subscribe Now</button>
+                        </form>
+                    </div>
+
+                    <!-- Popular Tags -->
+                    <div class="reveal"
+                        style="padding: 30px; background: #fff; border-radius: 15px; box-shadow: var(--shadow-sm); margin-top: 40px;">
+                        <h3>Popular Tags</h3>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+                            <span
+                                style="padding: 5px 15px; background: var(--light-bg); border-radius: 20px; font-size: 0.8rem;">#Fintech</span>
+                            <span
+                                style="padding: 5px 15px; background: var(--light-bg); border-radius: 20px; font-size: 0.8rem;">#Savings</span>
+                            <span
+                                style="padding: 5px 15px; background: var(--light-bg); border-radius: 20px; font-size: 0.8rem;">#Security</span>
+                            <span
+                                style="padding: 5px 15px; background: var(--light-bg); border-radius: 20px; font-size: 0.8rem;">#Investment</span>
+                            <span
+                                style="padding: 5px 15px; background: var(--light-bg); border-radius: 20px; font-size: 0.8rem;">#Globaltech partnering</span>
+                        </div>
+                    </div>
+
+                    <!-- Monthly Research Digest Section -->
+                    <div class="reveal card" style="margin-top: 40px; border-left: 5px solid var(--primary);">
+                        <h4 style="color: var(--secondary); margin-bottom: 10px;">INSTITUTIONAL INSIGHTS</h4>
+                        <h3>Monthly Research Digest</h3>
+                        <p style="color: var(--text-muted); margin: 15px 0;">Our analysts break down the latest shifts
+                            in global liquidity and alternative assets for our elite members.</p>
+                        <a href="404.html" class="btn btn-primary" style="width: 100%; border-radius: 10px;">Download
+                            April PDF</a>
+                    </div>
+
+                    <!-- Market Volatility Reports -->
+                    <div class="reveal card" style="margin-top: 20px; background: var(--dark); color: #fff;">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">REAL-TIME ALERTS</h4>
+                        <h3>Volatility Index Analysis</h3>
+                        <div
+                            style="margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Global Risk Level</span>
+                                <span style="color: var(--accent);">MODERATE</span>
+                            </div>
+                            <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px;">
+                                <div style="width: 65%; height: 100%; background: var(--primary-gradient);"></div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.85rem; opacity: 0.7;">Automated signals detected shift in EU bond yields.
+                            Portfolio rebalancing recommended.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="assets/logo.webp" alt="TechSolve Logo" class="footer-logo">
+                    <p class="footer-description">Your trusted technological partner for over 20 years. Security and
+                        excellence in every global transaction.</p>
+                    <div class="footer-socials">
+                        <a href="404.html" aria-label="Facebook">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.8c4.56-.93 8-4.96 8-9.8z" />
+                            </svg>
+                        </a>
+                        <a href="404.html" aria-label="Twitter">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+                            </svg>
+                        </a>
+                        <a href="404.html" aria-label="LinkedIn">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1-2 2 2 2 0 0 1 2-2z" />
+                            </svg>
+                        </a>
+                        <a href="404.html" aria-label="Instagram">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M7 2h10c2.76 0 5 2.24 5 5v10c0 2.76-2.24 5-5 5H7c-2.76 0-5-2.24-5-5V7c0-2.76 2.24-5 5-5zm0 2c-1.66 0-3 1.34-3 3v10c0 1.66 1.34 3 3 3h10c1.66 0 3-1.34 3-3V7c0-1.66-1.34-3-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm4.75-1a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="service.html">Services</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="404.html">About Us</a></li>
+                        <li><a href="404.html">Our Team</a></li>
+                        <li><a href="404.html">Blog News</a></li>
+                        <li><a href="404.html">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="404.html">Contact Us</a></li>
+                        <li><a href="404.html">FAQ Center</a></li>
+                        <li><a href="404.html">Security</a></li>
+                        <li><a href="404.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive our latest technological insights and elite tech partner updates.</p>
+                    <form action="404.html">
+                        <input type="email" placeholder="Your work email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-grid">
+                    <p>&copy; 2026 Stackly   Elite AI Services. All rights reserved.</p>
+                    <div class="footer-policy-links">
+                        <a href="404.html">Terms of Service</a>
+                        <a href="404.html">Privacy Policy</a>
+                        <a href="404.html">Cookie Settings</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
